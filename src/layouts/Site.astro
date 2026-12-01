@@ -6,6 +6,7 @@ import '../styles/site.css';
 import '../styles/motion.css';
 import Popups from '../components/Popups.astro';
 import Drawer from '../components/Drawer.astro';
+import BrandFooter from '../components/BrandFooter.astro';
 import { clubs, clubList, icons, type ClubId, type Link } from '../data/clubs';
 import { rebase } from '../lib/rebase';
 import { fixLinks } from '../lib/routes';
@@ -16,11 +17,16 @@ type Props = {
   club?: ClubId; // без клуба – страница сети (выбор клуба)
   path: string; // путь страницы без слэша – для попапов со своим текстом
   crumbs?: Link[];
-  theme?: string; // класс оформления на .bla (bb – по брендбуку, /imperial2)
-  logo?: string; // свой логотип в шапке и подвале (/imperial3 – SVG без подложки)
+  theme?: string; // класс оформления на .bla; по умолчанию wh – белые заголовки, как на эталонной /imperial
+  logo?: string; // логотип в шапке и подвале; по умолчанию SVG без подложки, как на эталонной /imperial
 };
 
-const { title, description, club: clubId, path, crumbs, theme, logo = icons.logo } = Astro.props;
+/* Единая стилистика всех страниц – по эталонной главной Империала (владелец 01.12.2026):
+   белые заголовки (тема wh), SVG-логотип и подвал BrandFooter flat. Страница может задать своё:
+   /imperial2, /imperial3, /imperial4 идут по брендбуку (тема bb) со своим подвалом слотом footer. */
+const { title, description, club: clubId, path, crumbs, theme = 'wh', logo } = Astro.props;
+/* Варианты по брендбуку (тема bb) оставляем с прежним логотипом – их не трогаем */
+const logoSrc = logo ?? (theme.includes('bb') ? icons.logo : '/brand/balance-logo.svg');
 const club = clubId ? clubs[clubId] : undefined;
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 
@@ -60,7 +66,7 @@ const linkAttrs = (href: string) => (ext(href) ? { target: '_blank', rel: 'noope
       <header class="bla-head">
         <div class="bla-wrap">
           <div class="bla-head__in">
-            <a class="bla-logo" href={`${base}/`}><img src={`${base}${logo}`} alt="Balance" /></a>
+            <a class="bla-logo" href={`${base}/`}><img src={`${base}${logoSrc}`} alt="Balance" /></a>
             <nav class="bla-nav">
               <div class="bla-pick" data-pick>
                 <button type="button" aria-haspopup="true">{club ? club.short : 'Выбор клуба'}</button>
@@ -95,10 +101,10 @@ const linkAttrs = (href: string) => (ext(href) ? { target: '_blank', rel: 'noope
         <Fragment set:html={rebase(fixLinks(body, clubId ?? 'imperial'), base)} />
       </main>
 
-      {foot ? <Fragment set:html={rebase(fixLinks(foot, clubId ?? 'imperial'), base)} /> : <footer class="bla-wrap">
+      {foot ? <Fragment set:html={rebase(fixLinks(foot, clubId ?? 'imperial'), base)} /> : clubId ? <BrandFooter club={clubId} logo={logoSrc} flat /> : <footer class="bla-wrap">
         {club ? (
           <div class="bla-foot">
-            <a class="bla-foot__logo" href={`${base}/`}><img src={`${base}${logo}`} alt="Balance" /></a>
+            <a class="bla-foot__logo" href={`${base}/`}><img src={`${base}${logoSrc}`} alt="Balance" /></a>
             <nav class="bla-foot__col">
               {club.footerNav.map((l) => <a href={ext(l.href) ? l.href : `${base}${l.href}`} {...linkAttrs(l.href)}>{l.text}</a>)}
             </nav>
@@ -114,7 +120,7 @@ const linkAttrs = (href: string) => (ext(href) ? { target: '_blank', rel: 'noope
           </div>
         ) : (
           <div class="bla-foot">
-            <a class="bla-foot__logo" href={`${base}/`}><img src={`${base}${logo}`} alt="Balance" /></a>
+            <a class="bla-foot__logo" href={`${base}/`}><img src={`${base}${logoSrc}`} alt="Balance" /></a>
             <nav class="bla-foot__col">
               {clubList.map((c) => <a href={`${base}${c.home}`}>{c.name}</a>)}
             </nav>

@@ -7,6 +7,10 @@ import '../styles/brand-footer.css';
 
 const { club: id, logo = icons.logo, flat = false } = Astro.props as { club: ClubId; logo?: string; flat?: boolean };
 const c = clubs[id];
+/* Подвал рисуется и слотом footer, и прямо из каркаса (Site.astro) – подпапку Pages дописываем сами:
+   rebase() не трогает пути, в которых base уже стоит, поэтому слотовый вызов остаётся верным. */
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const url = (href: string) => (/^(https?:|mailto:|tel:|#|\/\/)/.test(href) ? href : base + href);
 const ext = (href: string) => /^https?:/.test(href);
 const tgt = (href: string) => (ext(href) ? { target: '_blank', rel: 'noopener' } : {});
 const soc = [
@@ -20,7 +24,7 @@ const rule = `<span class="bf-rule"><svg viewBox="0 0 1000 1012" aria-hidden="tr
 <footer class:list={['bla-wrap bf bf-b', { 'bf-flat': flat }]}>
   <div class="bf-b__box">
     <div class="bf-b__top">
-      <a href="/"><img class="bf-logo" src={logo} alt="Balance" /></a>
+      <a href={`${base}/`}><img class="bf-logo" src={url(logo)} alt="Balance" /></a>
       <p class="bf-slogan">Свобода заниматься собой</p>
     </div>
     <div class="bf-b__cols">
@@ -31,17 +35,17 @@ const rule = `<span class="bf-rule"><svg viewBox="0 0 1000 1012" aria-hidden="tr
         <a class="bf-mail" href={c.contacts.email.href}>{c.contacts.email.text}</a>
         <p class="bf-small">{c.contacts.address}</p>
         <p class="bf-small">{c.contacts.hours.map(([d, t]) => `${d} ${t}`).join(' · ')}</p>
-        <div class="bf-soc">{soc.map((s) => <a href={s.href} target="_blank" rel="noopener"><img src={s.img} alt={s.alt} /></a>)}</div>
+        <div class="bf-soc">{soc.map((s) => <a href={s.href} target="_blank" rel="noopener"><img src={url(s.img)} alt={s.alt} /></a>)}</div>
       </div>
       <nav>
         <p class="bf-label">Клуб</p>
         <Fragment set:html={rule} />
-        <div class="bf-links">{c.footerNav.map((l) => <a href={l.href} {...tgt(l.href)}>{l.text}</a>)}</div>
+        <div class="bf-links">{c.footerNav.map((l) => <a href={url(l.href)} {...tgt(l.href)}>{l.text}</a>)}</div>
       </nav>
       <nav>
         <p class="bf-label">Документы</p>
         <Fragment set:html={rule} />
-        <div class="bf-links bf-links--sm">{c.footerDocs.map((l) => <a href={l.href} {...tgt(l.href)}>{l.text}</a>)}</div>
+        <div class="bf-links bf-links--sm">{c.footerDocs.map((l) => <a href={url(l.href)} {...tgt(l.href)}>{l.text}</a>)}</div>
       </nav>
     </div>
   </div>
