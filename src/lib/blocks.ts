@@ -60,11 +60,16 @@ function one(r: Rec, first: boolean): Block | null {
   const apps = texts.includes(APPS);
   texts = texts.filter((t) => t !== APPS);
   if (!texts.length) return null;
-  /* Первый экран – только если первый текст похож на заголовок: на /rekvizit первой записью идут сами
-     реквизиты (ИНН, адрес, телефон ссылкой) и они попадали в <h1> (владелец 01.12.2026). */
-  if (first && (r.img || texts.length <= 3) && plain(texts[0]).length < 90 && !/<a\s/i.test(texts[0])) {
-    const eyebrow = texts.length >= 3 && plain(texts[0]).length < 40 ? texts.shift() : undefined;
-    return { kind: 'hero', eyebrow, title: texts[0], lead: texts.slice(1).join('<br><br>') || undefined, img: r.img ?? undefined, btns, apps };
+  /* Первый экран – только если заголовком оказался заголовок, а не текст: на /rekvizit первой записью
+     идут «ООО "Баланс"» и сами реквизиты (ИНН, адрес, телефон ссылкой) – они попадали в <h1>
+     (владелец 01.12.2026). Такую запись отдаём обычным блоком, а первый экран странице даёт ContentPage. */
+  if (first && (r.img || texts.length <= 3)) {
+    const rest = [...texts];
+    const eyebrow = rest.length >= 3 && plain(rest[0]).length < 40 ? rest.shift() : undefined;
+    const title = rest[0];
+    if (title && plain(title).length < 90 && !/<a\s/i.test(title)) {
+      return { kind: 'hero', eyebrow, title, lead: rest.slice(1).join('<br><br>') || undefined, img: r.img ?? undefined, btns, apps };
+    }
   }
   if (r.img) return { kind: 'rows', rows: [{ id: r.id, title: texts[0], html: [...texts.slice(1), menu(r)].join('<br><br>'), img: r.img, btns }] };
   if (texts.length <= 2 && !btns.length && plain(texts[0]).length < 90) return { kind: 'head', title: texts[0], sub: texts[1], id: r.id };
