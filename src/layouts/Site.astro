@@ -47,6 +47,13 @@ const linkAttrs = (href: string) => (ext(href) ? { target: '_blank', rel: 'noope
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&display=swap" rel="stylesheet" />
     <script is:inline src={`${base}/no-leads.js`}></script>
+    <!-- Предпросмотр ширины сетки: ?wrap=1240…1920 ставит --wrap до отрисовки (Balance, выбор ширины) -->
+    <script is:inline>
+      (function () {
+        var w = parseInt(new URLSearchParams(location.search).get('wrap'), 10);
+        if (w >= 1240 && w <= 1920) document.documentElement.style.setProperty('--wrap', w + 'px');
+      })();
+    </script>
   </head>
   <body>
     <div class:list={['bla', theme]} id="bla">
