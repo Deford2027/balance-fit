@@ -15,12 +15,12 @@ const club = meta.club ? clubs[meta.club] : undefined;
 const blocks = toBlocks(content);
 /* Страницы-документы без своего первого экрана (договоры, реквизиты, согласия) получают такой же
    первый экран, как остальные страницы (владелец 01.12.2026): короткое название раздела, описание
-   страницы подводкой и фото клуба справа – вместо прежнего одинокого заголовка. */
+   страницы подводкой. Фото здесь не ставим – на договорах и согласиях оно не нужно (владелец 01.12.2026). */
 const needTitle = !['hero', 'head'].includes(blocks[0]?.kind);
 const lead = content.description && content.description.length <= 220 ? content.description : undefined;
 const crumbs = club ? [{ text: club.name, href: club.home }, { text: meta.crumb, href: '' }] : undefined;
 ---
 <Site title={content.title} description={content.description ?? undefined} club={meta.club} path={content.path} crumbs={crumbs}>
-  {needTitle && <PageHero eyebrow={club?.name} title={meta.crumb} lead={lead} img={club?.photo} />}
+  {needTitle && <PageHero eyebrow={club?.name} title={meta.crumb} lead={lead} />}
   <Blocks blocks={blocks} club={meta.club} />
 </Site>
