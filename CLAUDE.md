@@ -9,6 +9,10 @@
   лежат локально в `public/`. Своих плагинов на jQuery (Nolim, слайдеры из Zero, GL20, zeroaccordmax) не переписываем.
 - `npm run port` – `scripts/tilda-port.mjs`: обходит сайт (sitemap + ссылки), пишет `src/data/pages/*.json`,
   качает ресурсы в `public/_t/` (`scripts/tilda-assets.mjs`). Кэш скачанного – `node_modules/.cache/tilda-port`.
+- Дизайн всех страниц – один (эталон – главная Империала, `src/styles/site.css`): каркас `src/layouts/Site.astro`
+  по умолчанию даёт тему `wh` (белые заголовки), SVG-логотип и подвал `BrandFooter flat`; ширина сетки – `--wrap`
+  (1360 px), предпросмотр другой ширины – `?wrap=1240…1920`. Варианты по брендбуку (/imperial2, /imperial3,
+  /imperial4 – тема `bb`) остаются для сверки и задают своё.
 - Маршрут `src/pages/[...slug].astro` собирает страницу из JSON. Адреса – только внутри клуба (/imperial/…, /abricosovo/…, /admiral/…), перевод старых адресов Тильды и ссылок – `src/lib/routes.ts`; редиректы Тильды не выпускаются.
 - Подпапка Pages (`/balance-fit`) задаётся `PUBLIC_BASE` при сборке, пути в данных корневые.
 - Публикация: push в main → Actions → https://deford2027.github.io/balance-fit/ (закрыто от индексации).
