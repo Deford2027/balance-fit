@@ -12,9 +12,9 @@ html{scroll-padding-top:96px}
 .bla img{display:block;max-width:100%}
 :where(.bla) :where(h1,h2,h3,h4,p,ul,ol,figure){margin:0;padding:0;font-weight:400}
 .bla main{flex:1 0 auto}
-/* Сетка: ширина – переменная --wrap (владелец 01.12.2026: шире, чем 1240, для современного вида).
+/* Сетка: ширина – переменная --wrap (владелец 01.12.2026: 1360 px – шире прежних 1240, но уже 1440).
    Предпросмотр другой ширины – ?wrap=1240…1920 (Site.astro). */
-:root{--wrap:1440px}
+:root{--wrap:1360px}
 .bla-wrap{max-width:var(--wrap);margin:0 auto;padding:0 32px}
 .bla-sec{padding-top:96px}
 .bla-sec--sm{padding-top:56px}
