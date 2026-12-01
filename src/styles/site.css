@@ -125,16 +125,18 @@ html{scroll-padding-top:96px}
 .bla-badge span{display:block;font-size:15px;line-height:1.35;margin-top:4px}
 .bla-note{color:var(--t62);font-size:14px;line-height:1.4;margin-top:16px}
 
-/* Первый экран внутренней страницы */
-.bla-phero{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:20px}
-.bla-phero__text{padding:44px 40px;display:flex;flex-direction:column;align-items:flex-start;min-height:420px}
-.bla-phero__text .bla-h1{margin-top:12px}
-.bla-phero__text .bla-lead{margin-top:18px}
-.bla-phero__text .bla-hero__btns{margin-top:auto;padding-top:30px}
-.bla-phero__img{min-height:420px}
+/* Первый экран внутренней страницы – тот же формат, что на главной (владелец 01.12.2026):
+   текст прямо на фоне без плашки, фото справа со скруглением 40 px. Класс bla-card на тексте
+   (его ставит PageHero) здесь гасится – плашек на первых экранах нет. */
+.bla-phero{display:grid;grid-template-columns:613fr 545fr;gap:34px;margin-top:0;padding-top:26px;align-items:center}
+.bla-phero__text{padding:0 0 9px;display:flex;flex-direction:column;align-items:flex-start}
+.bla-phero__text.bla-card{background:none;border:0;border-radius:0}
+.bla-phero__text .bla-h1{margin-top:18px}
+.bla-phero__text .bla-lead{margin-top:21px}
+.bla-phero__text .bla-hero__btns{margin-top:30px;padding-top:0}
+.bla-phero__img{aspect-ratio:523/520;min-height:0;border-radius:40px}
 .bla-phero--solo{grid-template-columns:1fr}
-.bla-phero--solo .bla-phero__text{min-height:0;padding:40px}
-.bla-phero--solo .bla-phero__text:not(.bla-card){padding:8px 0 0}
+.bla-phero--solo .bla-phero__text{min-height:0;padding:8px 0 0}
 .bla-phero--solo .bla-phero__text:not(.bla-card) .bla-h1{color:var(--green)}
 .bla-phero--solo .bla-phero__text .bla-hero__btns{margin-top:0}
 .bla-apps{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
@@ -389,8 +391,8 @@ a.bla-tile:hover{border-color:rgba(196,232,5,.6);transform:translateY(-2px)}
   .bla-hero,.bla-free,.bla-zone.is-active,.bla-guest,.bla-contacts,.bla-phero,.bla-row,.bla-clubs{grid-template-columns:1fr}
   .bla-row:nth-child(even) .bla-row__img{order:0}
   .bla-hero__media{max-width:560px}
-  .bla-free__img,.bla-zone__img,.bla-row__img,.bla-phero__img{min-height:340px}
-  .bla-phero__text{min-height:0}
+  .bla-free__img,.bla-zone__img,.bla-row__img{min-height:340px}
+  .bla-phero__media,.bla-phero__img{max-width:560px}
   .bla-guest{padding:40px 32px;gap:32px}
   .bla-doc{padding:32px 28px}
 }
@@ -416,8 +418,7 @@ a.bla-tile:hover{border-color:rgba(196,232,5,.6);transform:translateY(-2px)}
   .bla-hero__img{border-radius:28px}
   .bla-badge{padding:16px 18px;max-width:240px}
   .bla-badge b{font-size:28px}
-  .bla-phero__text{padding:28px 22px}
-  .bla-phero__img{min-height:260px}
+  .bla-phero__img{border-radius:28px}
   .bla-free__text{padding:28px 24px}
   .bla-free__text h2{font-size:34px;line-height:40px}
   .bla-free__text p{font-size:17px}
