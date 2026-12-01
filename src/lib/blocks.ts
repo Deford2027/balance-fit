@@ -60,7 +60,9 @@ function one(r: Rec, first: boolean): Block | null {
   const apps = texts.includes(APPS);
   texts = texts.filter((t) => t !== APPS);
   if (!texts.length) return null;
-  if (first && (r.img || texts.length <= 3)) {
+  /* Первый экран – только если первый текст похож на заголовок: на /rekvizit первой записью идут сами
+     реквизиты (ИНН, адрес, телефон ссылкой) и они попадали в <h1> (владелец 01.12.2026). */
+  if (first && (r.img || texts.length <= 3) && plain(texts[0]).length < 90 && !/<a\s/i.test(texts[0])) {
     const eyebrow = texts.length >= 3 && plain(texts[0]).length < 40 ? texts.shift() : undefined;
     return { kind: 'hero', eyebrow, title: texts[0], lead: texts.slice(1).join('<br><br>') || undefined, img: r.img ?? undefined, btns, apps };
   }
