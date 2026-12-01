@@ -137,7 +137,7 @@ html{scroll-padding-top:96px}
 .bla-phero__img{aspect-ratio:523/520;min-height:0;border-radius:40px}
 .bla-phero--solo{grid-template-columns:1fr}
 .bla-phero--solo .bla-phero__text{min-height:0;padding:8px 0 0}
-.bla-phero--solo .bla-phero__text:not(.bla-card) .bla-h1{color:var(--green)}
+/* Заголовок первого экрана без фото – белый, как на остальных страницах (владелец 01.12.2026) */
 .bla-phero--solo .bla-phero__text .bla-hero__btns{margin-top:0}
 .bla-apps{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
 .bla-apps img{height:44px;width:auto}
