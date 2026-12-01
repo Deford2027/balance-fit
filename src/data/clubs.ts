@@ -113,8 +113,8 @@ export const clubs: Record<ClubId, Club> = {
     photo: '/_t/static/tild3539-3038-4935-a265-333464653662/2023-08-29_181957.jpg',
     headerPhone: { text: '+7 861 205 27 27', href: 'tel:+78612052727' },
     callback: '#popup:callback-form-abr',
-    lk: { text: 'ЛК', href: '/abricosovo/lk' },
-    subscription: { text: 'Оформить фитнес по подписке', href: '/abricosovo/lk' },
+    lk: { text: 'ЛК', href: '/abricosovo/account' },
+    subscription: { text: 'Оформить фитнес по подписке', href: '/abricosovo/account' },
     menu: [
       { text: 'Расписание', href: '/abricosovo/schedule' },
       { text: 'Новости', href: '/abricosovo/news' },

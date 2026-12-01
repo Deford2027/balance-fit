@@ -5,6 +5,10 @@
 export type ClubId = 'imperial' | 'abricosovo' | 'admiral';
 export const clubIds: ClubId[] = ['imperial', 'abricosovo', 'admiral'];
 
+/** Не выпускаем: личные кабинеты есть только у Абрикосово – у Империала и Адмирала их нет
+    (владелец 01.12.2026). На сайте клиента страницы остались, но они пустые. */
+export const hidden = ['imperial/account', 'admiral/account'];
+
 /** Страницы без клуба – копия у каждого клуба */
 export const shared = ['loyalty', 'loylity_page', 'privacy', 'pravila_bezopasnosty', 'metrika'];
 
