@@ -7,7 +7,7 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "port": "node scripts/tilda-port.mjs"
+    "port": "node scripts/tilda-port.mjs && python3 scripts/tilda-content.py"
   },
   "dependencies": {
     "astro": "7.3.8"

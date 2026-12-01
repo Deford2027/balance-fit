@@ -1,0 +1,16 @@
+{
+ "path": "admiral/account",
+ "title": "Личный кабинет в Balance Адмирал",
+ "description": "Личный кабинет Balance Адмирал",
+ "recs": [
+  {
+   "id": "rec825148480",
+   "type": "396",
+   "img": null,
+   "texts": [
+    "Личный кабинет фитнес клуба Balance Абрикосово"
+   ],
+   "btns": []
+  }
+ ]
+}
