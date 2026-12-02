@@ -205,7 +205,7 @@ html{scroll-padding-top:96px}
 .bla-cards__item h3{font-size:24px;line-height:30px}
 .bla-cards__item p{font-size:16px;line-height:1.45;color:var(--t86);margin-top:14px}
 /* Черта отделяет время посещения и «Подробнее» от описания карты. */
-.bla-cards__foot{margin-top:auto;padding-top:20px;border-top:1px solid var(--line)}
+.bla-cards__foot{margin-top:auto;padding-top:32px;border-top:1px solid var(--line)}
 .bla-cards__item .bla-cards__hours{color:#fff;margin-top:0}
 .bla-cards__item .bla-link{display:inline-block;margin-top:14px;align-self:flex-start}
 
