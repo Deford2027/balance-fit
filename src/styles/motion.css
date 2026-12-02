@@ -44,7 +44,7 @@
   --hv1:var(--blue);--hv2:var(--deep);--hvt:#fff}
 .bla-cards__item:nth-child(4n+2){--hv1:#7ea53a;--hv2:var(--olive);--hvt:#fff}
 .bla-cards__item:nth-child(4n+3){--hv1:var(--red);--hv2:#c21a22;--hvt:#fff}
-.bla-cards__item:nth-child(4n+4){--hv1:#3a49b8;--hv2:var(--blue);--hvt:#fff}
+.bla-cards__item:nth-child(4n+4){--hv1:var(--pink);--hv2:#d98683;--hvt:#101010}
 .bla-cards__item>*{position:relative;z-index:1}
 @media (prefers-reduced-motion:no-preference){
   .bla-cards__item::before{content:'';position:absolute;inset:0;z-index:0;border-radius:inherit;
