@@ -5,6 +5,7 @@
     потому что на этой странице рантайма Тильды нет. Прошлая версия – /admiral-v1. */
 import block from '../../admiral/admiral-tilda.html?raw';
 import ClubMap from '../../components/ClubMap.astro';
+import Quiz from '../../components/Quiz.astro';
 import '../../styles/motion.css';
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
@@ -26,6 +27,9 @@ let html = block
   .replace(/url\('\/_t\//g, `url('${base}/_t/`);
 /* Карта – как на главной сети (Яндекс.Карты с метками Тильды) вместо виджета из блока */
 const [before, after] = html.split(/<div class="bla-map"><iframe[^\n]*?<\/iframe><\/div>/);
+/* Форма гостевого визита – тот же квиз, что на остальных страницах (components/Quiz.astro).
+   Блок с формой идёт до карты, поэтому делим первую половину. */
+const [beforeTop, beforeRest] = before.split(/<form class="bla-form"[\s\S]*?<\/form>/);
 ---
 <!doctype html>
 <html lang="ru">
@@ -44,7 +48,9 @@ const [before, after] = html.split(/<div class="bla-map"><iframe[^\n]*?<\/iframe
       .bla-map.bla-ymap iframe{filter:none}</style>
   </head>
   <body>
-    <Fragment set:html={before} />
+    <Fragment set:html={beforeTop} />
+    <Quiz policy="/admiral/security" consent="/privacy" />
+    <Fragment set:html={beforeRest} />
     <ClubMap club="admiral" />
     <Fragment set:html={after} />
     <script>

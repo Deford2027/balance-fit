@@ -666,7 +666,8 @@
   /* Форма гостевого визита */
   var form=$('[data-bla-form]'), msg=$('[data-bla-msg]');
   function openPopup(hash){ var a=document.createElement('a'); a.href=hash; a.style.display='none'; document.body.appendChild(a); a.click(); a.remove(); }
-  form.addEventListener('submit',function(e){
+  /* На странице Астро форму заменяет квиз (components/Quiz.astro) – тогда её здесь нет */
+  if(form) form.addEventListener('submit',function(e){
     e.preventDefault();
     var name=form.Name, phone=form.Phone, email=form.Email, ok=true;
     [name,phone,email].forEach(function(i){ i.classList.remove('is-error'); });
