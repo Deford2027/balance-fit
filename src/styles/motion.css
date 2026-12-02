@@ -34,3 +34,21 @@
   .bla-adv__item .bla-adv__body p{transition:color .35s}
   .bla-adv__item:hover .bla-adv__body p{color:#fff}
 }
+
+/* Клубные карты: закрашивание снизу вверх при наведении – как у карточек преимуществ. */
+.bla-cards__item{position:relative;overflow:hidden;isolation:isolate}
+.bla-cards__item>*{position:relative;z-index:1}
+@media (prefers-reduced-motion:no-preference){
+  .bla-cards__item::before{content:'';position:absolute;inset:0;z-index:0;border-radius:inherit;
+    background:linear-gradient(180deg,rgba(196,232,5,.14),rgba(196,232,5,.05));
+    transform:scaleY(0);transform-origin:bottom;transition:transform .45s cubic-bezier(.2,.7,.2,1)}
+}
+@media (hover:hover) and (prefers-reduced-motion:no-preference){
+  .bla-cards__item:hover{border-color:rgba(196,232,5,.45)}
+  .bla-cards__item:hover::before{transform:scaleY(1)}
+  .bla-cards__item .bla-cards__pic{transition:transform .45s cubic-bezier(.2,.7,.2,1)}
+  .bla-cards__item:hover .bla-cards__pic{transform:scale(1.03)}
+  .bla-cards__item p,.bla-cards__item .bla-cards__foot{transition:color .35s,border-color .35s}
+  .bla-cards__item:hover p{color:#fff}
+  .bla-cards__item:hover .bla-cards__foot{border-top-color:rgba(196,232,5,.35)}
+}

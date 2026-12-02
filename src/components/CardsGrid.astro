@@ -1,6 +1,6 @@
 ---
-/** Клубные карты: четыре карточки с «Подробнее» (попапы карт Тильды). */
-type Card = { title: string; text: string; hours: string; more: string };
+/** Клубные карты: четыре карточки с картинкой карты и «Подробнее» (попапы карт Тильды). */
+type Card = { title: string; text: string; hours: string; more: string; img?: string };
 const { cards, order, title = 'Клубные карты', sub = 'Выбирайте свою клубную карту', id = 'cards' } = Astro.props as {
   cards: Card[]; order?: { text: string; href: string }; title?: string; sub?: string; id?: string;
 };
@@ -16,10 +16,13 @@ const { cards, order, title = 'Клубные карты', sub = 'Выбирай
   <div class="bla-cards">
     {cards.map((c) => (
       <div class="bla-card bla-cards__item">
+        {c.img && <div class="bla-cards__pic" style={`background-image:url(${c.img})`} role="img" aria-label={c.title} />}
         <h3>{c.title}</h3>
         <p set:html={c.text} />
-        <p class="bla-cards__hours">{c.hours}</p>
-        <a class="bla-link" href={c.more}>Подробнее</a>
+        <div class="bla-cards__foot">
+          <p class="bla-cards__hours">{c.hours}</p>
+          <a class="bla-link" href={c.more}>Подробнее</a>
+        </div>
       </div>
     ))}
   </div>
