@@ -112,7 +112,7 @@ html{scroll-padding-top:96px}
 /* Первый экран главной клуба */
 .bla-hero{display:grid;grid-template-columns:613fr 545fr;gap:34px;padding-top:26px;align-items:center}
 .bla-hero__text{padding-bottom:9px}
-.bla-eyebrow{color:#fff;font-size:14px;line-height:21px;text-transform:uppercase;letter-spacing:.02em}
+.bla-eyebrow{color:var(--t62);font-size:14px;line-height:21px;text-transform:uppercase;letter-spacing:.02em}
 .bla-h1{font-size:46px;line-height:1.08;margin-top:18px}
 .bla-lead{color:var(--t78);font-size:19px;line-height:1.55;max-width:560px;margin-top:21px}
 .bla-meta{color:var(--t62);font-size:15px;line-height:22px;margin-top:23px;display:flex;flex-wrap:wrap;gap:6px 28px}
@@ -286,14 +286,12 @@ a.bla-tile:hover{border-color:rgba(196,232,5,.6);transform:translateY(-2px)}
 .bla-docs-nav a.is-active{color:var(--green)}
 
 /* Гостевой визит / форма */
-/* 02.12: без плашки – слева заголовок, подзаголовок и квиз, справа фото */
-.bla-guest{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:stretch}
-.bla-guest__col{display:flex;flex-direction:column}
-.bla-guest__col .quiz{margin-top:28px}
+/* 02.12: заголовок отдельно сверху, ниже слева форма, справа фото */
+.bla-guest{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:stretch;margin-top:28px}
+.bla-guest__lead{max-width:640px}
 .bla-guest__pic{border-radius:40px;overflow:hidden;min-height:420px}
 .bla-guest__pic img{width:100%;height:100%;object-fit:cover;display:block}
-.bla-guest h2{font-size:40px;line-height:46px}
-.bla-guest__lead{color:rgba(255,255,255,.9);font-size:18px;line-height:27px;margin-top:18px}
+
 .bla-form{display:flex;flex-direction:column;gap:12px}
 .bla-form input[type=text],.bla-form input[type=tel],.bla-form input[type=email],.bla-form textarea{width:100%;height:56px;border-radius:16px;border:1px solid rgba(255,255,255,.28);background:rgba(0,0,0,.22);color:#fff;font:16px/24px 'Jost',Arial,sans-serif;padding:0 18px;outline:none}
 .bla-form textarea{height:120px;padding:14px 18px;resize:vertical}
@@ -447,7 +445,6 @@ a.bla-tile:hover{border-color:rgba(196,232,5,.6);transform:translateY(-2px)}
   .bla-arrows{display:none}
   .bla-cards__head .bla-btn{width:100%}
   .bla-guest__pic{border-radius:28px}
-  .bla-guest h2{font-size:30px;line-height:36px}
   .bla-form .bla-btn{align-self:stretch}
   .bla-club{padding:24px}
   .bla-club h3{font-size:30px;line-height:36px}
