@@ -136,6 +136,16 @@ html{scroll-padding-top:96px}
 .bla-badge span{display:block;font-size:15px;line-height:1.35;margin-top:4px}
 .bla-note{color:var(--t62);font-size:14px;line-height:1.4;margin-top:16px}
 
+/* Первый экран клуба «сплит» (владелец 02.12.2026): слева чёрное поле с заголовком по сетке,
+   справа фото без скруглений до правого края окна. Кнопка действия – фирменный красный. */
+.bla-split{display:grid;grid-template-columns:1fr 1fr;align-items:stretch;min-height:min(640px,calc(100vh - 77px))}
+.bla-split__text{display:flex;flex-direction:column;justify-content:center;padding:56px 56px 56px max(32px,calc((100vw - var(--wrap)) / 2 + 32px))}
+.bla-split__text .bla-h1{font-size:54px}
+.bla-split__text .bla-note{margin-top:18px}
+.bla-split__img{background:#151515 center/cover no-repeat}
+.bla-split__facts{display:flex;flex-wrap:wrap;gap:16px 40px;margin-top:34px;padding-top:22px;border-top:1px solid var(--line);color:var(--t62);font-size:15px;line-height:1.35}
+.bla-split__facts b{display:block;color:var(--green);font-weight:400;font-size:24px;line-height:1.1;margin-bottom:2px}
+
 /* Первый экран внутренней страницы – тот же формат, что на главной (владелец 01.12.2026):
    текст прямо на фоне без плашки, фото справа со скруглением 40 px. Класс bla-card на тексте
    (его ставит PageHero) здесь гасится – плашек на первых экранах нет. */
@@ -404,6 +414,11 @@ a.bla-tile:hover{border-color:rgba(196,232,5,.6);transform:translateY(-2px)}
   .bla-docs-nav{position:static}
 }
 @media (max-width:900px){
+  .bla-split{grid-template-columns:1fr;min-height:0}
+  .bla-split__text{padding:32px 32px 36px;order:2}
+  .bla-split__text .bla-h1{font-size:34px}
+  .bla-split__img{order:1;aspect-ratio:3/2}
+
   .bla-sec{padding-top:72px}
   .bla-hero,.bla-free,.bla-zone.is-active,.bla-guest,.bla-contacts,.bla-phero,.bla-row,.bla-clubs{grid-template-columns:1fr}
   .bla-row:nth-child(even) .bla-row__img{order:0}
