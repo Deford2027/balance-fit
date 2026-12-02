@@ -20,7 +20,7 @@
 .bla-art-hero__img{min-height:420px}
 .bla-art{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:56px;align-items:start;margin-top:72px}
 .bla-art__body{max-width:760px}
-.bla-art__body h2{font-size:36px;line-height:1.2;color:var(--green);font-weight:400;margin:64px 0 18px;scroll-margin-top:100px}
+.bla-art__body h2{font-size:36px;line-height:1.2;color:#fff;font-weight:400;margin:64px 0 18px;scroll-margin-top:100px}
 .bla-art__body h2:first-child{margin-top:0}
 .bla-art__body p,.bla-art__body li{font-size:18px;line-height:1.65;color:var(--t86)}
 .bla-art__body p+p{margin-top:14px}
