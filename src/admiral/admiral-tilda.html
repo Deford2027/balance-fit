@@ -149,9 +149,8 @@
 .bla-cards__item .bla-link{margin-top:14px;align-self:flex-start}
 
 /* Гостевой визит */
-.bla-guest{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:stretch}
-.bla-guest__col{display:flex;flex-direction:column}
-.bla-guest__col .quiz{margin-top:28px}
+.bla-guest{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:stretch;margin-top:28px}
+.bla-guest__lead{max-width:640px}
 .bla-guest__pic{border-radius:40px;overflow:hidden;min-height:420px}
 .bla-guest__pic img{width:100%;height:100%;object-fit:cover;display:block}
 .bla-guest h2{font-size:40px;line-height:46px}
@@ -542,10 +541,9 @@
 
   <!-- ========== ГОСТЕВОЙ ВИЗИТ ========== -->
   <section class="bla-wrap bla-sec" id="bla-guest">
+    <h2 class="bla-h2">Запишитесь на гостевой визит</h2>
+    <p class="bla-lead bla-guest__lead">И получите специальное предложение на клубную карту. Заполните форму – мы вам перезвоним.</p>
     <div class="bla-guest">
-      <div class="bla-guest__col">
-        <h2>Запишитесь на гостевой визит</h2>
-        <p class="bla-guest__lead">И получите специальное предложение на клубную карту. Заполните форму – мы вам перезвоним.</p>
       <form class="bla-form" data-bla-form novalidate>
         <input type="text" name="Name" placeholder="Ваше имя" autocomplete="name">
         <input type="tel" name="Phone" placeholder="Телефон" autocomplete="tel">
@@ -554,8 +552,7 @@
         <button class="bla-btn bla-btn--white" type="submit">Оставить заявку</button>
         <p class="bla-form__msg" data-bla-msg></p>
       </form>
-      </div>
-      <div class="bla-guest__pic"><img src="/_t/static/tild3631-6564-4333-b037-383561633332/20250920_180150.jpg" alt="" loading="lazy"></div>
+      <div class="bla-guest__pic"><img src="/_t/static/tild3730-3535-4137-a366-396631303033/image.png" alt="" loading="lazy"></div>
     </div>
   </section>
 
