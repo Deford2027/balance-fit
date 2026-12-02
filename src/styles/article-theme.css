@@ -45,7 +45,7 @@ html{scroll-behavior:smooth;background:var(--bg)}
   gap:56px;align-items:stretch}
 .bal-page .hero__text{min-width:0;display:flex;flex-direction:column;justify-content:center}
 .bal-page .eyebrow{font-size:13px;letter-spacing:.04em;text-transform:uppercase;
-  color:var(--accent);margin-bottom:18px}
+  color:#fff;margin-bottom:18px}
 .bal-page h1{font-size:clamp(32px,3.2vw,56px);line-height:1.08;font-weight:400;
   margin:0 0 20px;letter-spacing:-.015em;text-wrap:balance}
 .bal-page .hero__lead{font-size:19px;line-height:1.55;color:rgba(255,255,255,.78);
