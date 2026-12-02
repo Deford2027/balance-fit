@@ -556,7 +556,11 @@ a.bla-tile:hover{border-color:rgba(196,232,5,.6);transform:translateY(-2px)}
 .bla-map.bla-ymap{height:auto;margin-top:0;border-radius:24px}
 .bla-map.bla-ymap iframe{filter:none}
 .bla-ymap__tone{position:absolute;inset:0;background:#fff;mix-blend-mode:difference;pointer-events:none}
-.bla-ymap__club{text-align:left;font:inherit;color:#fff;cursor:pointer;padding:22px 24px;display:flex;flex-direction:column;gap:6px;transition:border-color .2s}
+.bla-ymap__club{padding:22px 24px;display:flex;flex-direction:column;gap:10px;align-items:flex-start;transition:border-color .2s}
+.bla-ymap__club-go{text-align:left;font:inherit;color:#fff;background:none;border:0;padding:0;cursor:pointer;display:flex;flex-direction:column;gap:6px}
+/* Телефон клуба под адресом (владелец 02.12.2026) */
+.bla .bla-ymap__tel{color:var(--green);font-size:17px;line-height:1.4;text-decoration:underline;text-underline-offset:3px}
+.bla .bla-ymap__tel:hover{color:#fff}
 .bla-ymap__club:hover{border-color:var(--green)}
 .bla-ymap__club b{font-weight:500;font-size:20px;color:#fff}
 .bla-ymap__club span{color:var(--t78);font-size:16px;line-height:1.4}

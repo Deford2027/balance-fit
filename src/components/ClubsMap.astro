@@ -14,10 +14,13 @@ const points = clubList.map((club) => ({ club, coords: club.contacts.coords, hin
   </div>
   <div class="bla-grid">
     {points.map((p, i) => (
-      <button type="button" class="bla-card bla-ymap__club" data-ymap-go={i}>
-        <b>{p.club.name}</b>
-        <span>{p.club.contacts.address}</span>
-      </button>
+      <div class="bla-card bla-ymap__club">
+        <button type="button" class="bla-ymap__club-go" data-ymap-go={i}>
+          <b>{p.club.name}</b>
+          <span>{p.club.contacts.address}</span>
+        </button>
+        <a class="bla-ymap__tel" href={p.club.contacts.phone.href}>{p.club.contacts.phone.text}</a>
+      </div>
     ))}
   </div>
 </section>
