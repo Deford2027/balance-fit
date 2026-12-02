@@ -1,0 +1,121 @@
+---
+/** Попап акции «3 месяца в подпрок» – открывается сам через 5 секунд на всех страницах
+    (таймер – src/scripts/site.ts). Текст, картинка и кнопка – с баннера акции на Тильде.
+    Пока идёт проверка, попап показывается при каждой загрузке: once = false.
+    Для боевого режима поставить once = true – тогда раз в сутки на посетителя. */
+import type { ClubId } from '../lib/routes';
+
+const { club } = Astro.props as { club?: ClubId };
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const once = false;
+/* Форма клуба – та же, что у кнопки «Хочу в Balance» на главной */
+const form = club === 'admiral' ? '#popup:myform-adm' : club ? '#popup:myform-abr' : '#popup:myform';
+const img = '/_t/static/tila3761-3462-4436-b232-336237656133/640480_Balance_3____.jpg';
+---
+<dialog class="bla-modal bla-promo" id="pop-promo" data-promo-once={once ? '' : undefined}>
+  <div class="bla-promo__in">
+    <button class="bla-modal__close" type="button" aria-label="Закрыть" data-close>×</button>
+    <div class="bla-promo__text">
+      <h2>3 месяца<br />в подпрок</h2>
+      <p class="bla-promo__sub">Фитнес с бассейном</p>
+      <a class="bla-promo__btn" href={form}>Хочу в Balance</a>
+      <p class="bla-promo__note">Акция действует с 1.12 по 31.12</p>
+    </div>
+    <div class="bla-promo__img" data-bg={base + img}></div>
+  </div>
+</dialog>
+
+<style>
+  dialog.bla-promo {
+    width: min(900px, calc(100% - 32px));
+    border: 0;
+    border-radius: 28px;
+    background: transparent;
+    overflow: hidden;
+  }
+  .bla-promo__in {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    position: relative;
+    padding: 0;
+  }
+  .bla-promo .bla-modal__close {
+    top: 14px;
+    right: 14px;
+    z-index: 2;
+    border-color: rgba(255, 255, 255, 0.45);
+    background: rgba(0, 0, 0, 0.25);
+  }
+  .bla-promo .bla-modal__close:hover {
+    border-color: #fff;
+    color: #fff;
+  }
+  .bla-promo__text {
+    background: #ff3f49;
+    border-radius: 28px;
+    padding: 40px;
+    display: flex;
+    flex-direction: column;
+    min-height: 420px;
+  }
+  .bla-promo__text h2 {
+    font-size: 54px;
+    line-height: 1.04;
+    font-weight: 400;
+    color: #fff;
+    padding-right: 0;
+  }
+  .bla-promo__sub {
+    margin-top: 18px;
+    font-size: 18px;
+    font-weight: 500;
+    color: #fff;
+  }
+  .bla-promo__btn {
+    margin-top: auto;
+    align-self: flex-start;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 100px;
+    padding: 16px 34px;
+    font-size: 17px;
+    line-height: 24px;
+    background: #28348a;
+    color: #fff;
+    transition: transform 0.2s, opacity 0.2s;
+  }
+  .bla-promo__btn:hover {
+    transform: translateY(-1px);
+    opacity: 0.92;
+  }
+  .bla-promo__note {
+    margin-top: 22px;
+    font-size: 15px;
+    color: rgba(255, 255, 255, 0.86);
+  }
+  .bla-promo__img {
+    border-radius: 28px;
+    background: #151515 center / cover no-repeat;
+  }
+  @media (max-width: 760px) {
+    .bla-promo__in {
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+    .bla-promo__text {
+      padding: 28px 22px;
+      min-height: 0;
+    }
+    .bla-promo__text h2 {
+      font-size: 38px;
+    }
+    .bla-promo__btn {
+      margin-top: 24px;
+    }
+    .bla-promo__img {
+      aspect-ratio: 16 / 10;
+    }
+  }
+</style>
