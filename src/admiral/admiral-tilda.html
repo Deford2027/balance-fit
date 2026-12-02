@@ -86,7 +86,8 @@
 .bla-menu-c__muted{color:var(--t62);font-size:14px;line-height:1.5}
 
 /* Первый экран */
-.bla-hero{display:grid;grid-template-columns:613fr 545fr;gap:34px;padding-top:26px;align-items:center}
+/* Колонки первого экрана – как у блоков ниже (1fr 1fr, зазор 24): фото совпадает с ними по ширине (владелец 02.12.2026) */
+.bla-hero{display:grid;grid-template-columns:1fr 1fr;gap:24px;padding-top:26px;align-items:center}
 .bla-hero__text{padding-bottom:9px}
 .bla-eyebrow{color:var(--green);font-size:14px;line-height:21px;text-transform:uppercase;letter-spacing:.02em}
 .bla-h1{font-size:46px;line-height:1.08;margin-top:18px}
@@ -94,7 +95,7 @@
 .bla-meta{color:var(--t62);font-size:15px;line-height:22px;margin-top:23px;display:flex;flex-wrap:wrap;gap:6px 28px}
 .bla-hero__btns{display:flex;flex-wrap:wrap;gap:14px;margin-top:30px}
 .bla-hero__btns .bla-btn--red{font-size:16px;line-height:24px;padding:16px 32px}
-.bla-hero__media{position:relative;padding-left:22px;padding-bottom:9px}
+.bla-hero__media{position:relative;padding-bottom:9px}
 .bla-hero__img{aspect-ratio:523/520;border-radius:40px}
 .bla-badge{position:absolute;left:0;bottom:9px;background:var(--green);color:#000;border-radius:24px;padding:20px 24px;max-width:269px}
 .bla-badge b{display:block;font-weight:400;font-size:34px;line-height:1.05}

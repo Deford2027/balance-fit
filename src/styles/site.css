@@ -125,7 +125,8 @@ html{scroll-padding-top:96px}
 .bla-crumbs span+span::before,.bla-crumbs a+span::before,.bla-crumbs a+a::before{content:"/";margin-right:10px;color:rgba(255,255,255,.3)}
 
 /* Первый экран главной клуба */
-.bla-hero{display:grid;grid-template-columns:613fr 545fr;gap:34px;padding-top:26px;align-items:center}
+/* Колонки первого экрана – как у блоков ниже (1fr 1fr, зазор 24): фото совпадает с ними по ширине (владелец 02.12.2026) */
+.bla-hero{display:grid;grid-template-columns:1fr 1fr;gap:24px;padding-top:26px;align-items:center}
 .bla-hero__text{padding-bottom:9px}
 .bla-eyebrow{color:var(--t62);font-size:14px;line-height:21px;text-transform:uppercase;letter-spacing:.02em}
 .bla-h1{font-size:46px;line-height:1.08;margin-top:18px}
@@ -133,7 +134,7 @@ html{scroll-padding-top:96px}
 .bla-meta{color:var(--t62);font-size:15px;line-height:22px;margin-top:23px;display:flex;flex-wrap:wrap;gap:6px 28px}
 .bla-hero__btns{display:flex;flex-wrap:wrap;gap:14px;margin-top:30px}
 .bla-hero__btns .bla-btn--red{padding:16px 32px}
-.bla-hero__media{position:relative;padding-left:22px;padding-bottom:9px}
+.bla-hero__media{position:relative;padding-bottom:9px}
 .bla-hero__img{aspect-ratio:523/520;border-radius:40px}
 .bla-badge{position:absolute;left:0;bottom:9px;background:var(--green);color:#000;border-radius:24px;padding:20px 24px;max-width:269px}
 .bla-badge b{display:block;font-weight:400;font-size:34px;line-height:1.05}
@@ -163,7 +164,7 @@ html{scroll-padding-top:96px}
 /* Первый экран внутренней страницы – тот же формат, что на главной (владелец 01.12.2026):
    текст прямо на фоне без плашки, фото справа со скруглением 40 px. Класс bla-card на тексте
    (его ставит PageHero) здесь гасится – плашек на первых экранах нет. */
-.bla-phero{display:grid;grid-template-columns:613fr 545fr;gap:34px;margin-top:0;padding-top:26px;align-items:center}
+.bla-phero{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:0;padding-top:26px;align-items:center}
 .bla-phero__text{padding:0 0 9px;display:flex;flex-direction:column;align-items:flex-start}
 .bla-phero__text.bla-card{background:none;border:0;border-radius:0}
 .bla-phero__text .bla-h1{margin-top:18px}
