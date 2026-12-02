@@ -39,6 +39,16 @@
 .bla-nav{display:flex;gap:32px;font-size:15px;line-height:22px;color:var(--t78)}
 .bla-nav a:hover{color:#fff}
 .bla-head__act{display:flex;align-items:center;gap:20px}
+.bla-head__left{display:flex;align-items:center;gap:28px;min-width:0}
+.bla-call{display:flex;align-items:center;gap:12px;margin-right:8px}
+.bla-call__ico{width:44px;height:44px;flex:none;border-radius:50%;border:1px solid rgba(255,255,255,.3);display:inline-flex;align-items:center;justify-content:center;color:#fff;transition:border-color .2s,color .2s}
+.bla-call__ico svg{width:20px;height:20px}
+.bla-call:hover .bla-call__ico{border-color:var(--green);color:var(--green)}
+.bla-call__txt{display:flex;flex-direction:column;gap:2px}
+.bla-call__tel{font-size:18px;line-height:24px;color:#fff}
+.bla-call__tel:hover{color:var(--green)}
+.bla-call__back{font-size:14px;line-height:20px;color:var(--t62);text-decoration:underline;text-underline-offset:3px}
+.bla-call__back:hover{color:#fff}
 .bla-burger{width:28px;height:20px;position:relative;background:none;border:0;padding:0;cursor:pointer}
 .bla-burger span{position:absolute;left:0;width:100%;height:2px;background:#fff;transition:.25s}
 .bla-burger span:nth-child(1){top:0}.bla-burger span:nth-child(2){top:9px}.bla-burger span:nth-child(3){top:18px}
@@ -188,6 +198,7 @@
 /* Планшет */
 @media (max-width:1100px){
   .bla-nav{display:none}
+  .bla-head__left .bla-pick,.bla-call{display:none}
   .bla-menu-c--club{grid-template-columns:1fr}
   .bla-menu-c__photo{display:none}
   .bla-menu-c__mob{display:flex!important}
@@ -262,20 +273,27 @@
   <header class="bla-head">
     <div class="bla-wrap">
       <div class="bla-head__in">
-        <a class="bla-logo" href="/"><img src="https://static.tildacdn.com/tild6536-6434-4964-a134-353961616134/noroot.png" alt="Balance"></a>
-        <nav class="bla-nav">
+        <div class="bla-head__left">
+          <a class="bla-logo" href="/"><img src="https://static.tildacdn.com/tild6536-6434-4964-a134-353961616134/noroot.png" alt="Balance"></a>
           <div class="bla-pick" data-pick>
-            <button type="button" aria-haspopup="true">Адмирал</button>
+            <button type="button" aria-haspopup="true">Выбор клуба: Адмирал</button>
             <div class="bla-pick__list">
               <a href="/imperial">Balance Империал<small>Краснодар</small></a>
               <a href="/abricosovo">Balance Абрикосово<small>Краснодар</small></a>
               <a href="/admiral" class="is-active">Balance Адмирал<small>Туапсе</small></a>
             </div>
           </div>
-          <a href="tel:+78612051818">Адмирал: +7 861 205 18 18</a>
-          <a href="#popup:callback-form-adm">Заказать звонок</a>
-        </nav>
+        </div>
         <div class="bla-head__act">
+          <div class="bla-call">
+            <a class="bla-call__ico" href="tel:+78612051818" aria-label="Позвонить: +7 861 205 18 18">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.6 3.5l2.2 4-1.8 1.8a13 13 0 0 0 5.7 5.7l1.8-1.8 4 2.2v3.1a1.5 1.5 0 0 1-1.7 1.5C9.9 19.2 4.8 14.1 3.7 5.2A1.5 1.5 0 0 1 5.2 3.5z"/></svg>
+            </a>
+            <div class="bla-call__txt">
+              <a class="bla-call__tel" href="tel:+78612051818">+7 861 205 18 18</a>
+              <a class="bla-call__back" href="#popup:callback-form-adm">Обратный звонок</a>
+            </div>
+          </div>
           <a class="bla-btn bla-btn--green" href="/admiral/loyalty">Программа лояльности</a>
           <button class="bla-burger" type="button" aria-label="Меню" data-bla-burger><span></span><span></span><span></span></button>
         </div>
