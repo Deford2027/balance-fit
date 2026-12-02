@@ -53,9 +53,20 @@ html{scroll-padding-top:96px}
 .bla-head{position:sticky;top:0;z-index:50;background:rgba(0,0,0,.82);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
 .bla-head__in{display:flex;align-items:center;justify-content:space-between;gap:24px;min-height:76px}
 .bla-logo img{width:150px;height:auto}
+.bla-head__left{display:flex;align-items:center;gap:28px;min-width:0}
 .bla-nav{display:flex;align-items:center;gap:32px;white-space:nowrap;font-size:15px;line-height:22px;color:var(--t78)}
 .bla-nav a:hover,.bla-nav button:hover{color:#fff}
 .bla-head__act{display:flex;align-items:center;gap:16px;white-space:nowrap}
+/* Телефон в шапке: иконка в кружке, номер и «Обратный звонок» под ним (владелец 02.12.2026) */
+.bla-call{display:flex;align-items:center;gap:12px;margin-right:8px}
+.bla-call__ico{width:44px;height:44px;flex:none;border-radius:50%;border:1px solid rgba(255,255,255,.3);display:inline-flex;align-items:center;justify-content:center;color:#fff;transition:border-color .2s,color .2s}
+.bla-call__ico svg{width:20px;height:20px}
+.bla-call:hover .bla-call__ico{border-color:var(--green);color:var(--green)}
+.bla-call__txt{display:flex;flex-direction:column;gap:2px}
+.bla-call__tel{font-size:18px;line-height:24px;color:#fff}
+.bla-call__back{font-size:14px;line-height:20px;color:var(--t62);text-decoration:underline;text-underline-offset:3px}
+.bla-call__tel:hover{color:var(--green)}
+.bla-call__back:hover{color:#fff}
 .bla-lk{width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,255,255,.3);display:inline-flex;align-items:center;justify-content:center;font-size:14px;color:#fff}
 .bla-lk:hover{border-color:var(--green);color:var(--green)}
 .bla-burger{width:28px;height:20px;position:relative;background:none;border:0;padding:0;cursor:pointer}
@@ -378,6 +389,7 @@ a.bla-tile:hover{border-color:rgba(196,232,5,.6);transform:translateY(-2px)}
 /* Планшет */
 @media (max-width:1100px){
   .bla-nav{display:none}
+  .bla-head__left .bla-pick,.bla-call{display:none}
   .bla-menu-c--club,.bla-menu-c--net{grid-template-columns:1fr}
   .bla-menu-c__panel{grid-template-columns:1fr}
   .bla-menu-c__photo{display:none}

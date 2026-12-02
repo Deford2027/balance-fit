@@ -67,20 +67,29 @@ const linkAttrs = (href: string) => (ext(href) ? { target: '_blank', rel: 'noope
       <header class="bla-head">
         <div class="bla-wrap">
           <div class="bla-head__in">
-            <a class="bla-logo" href={`${base}/`}><img src={`${base}${logoSrc}`} alt="Balance" /></a>
-            <nav class="bla-nav">
+            <div class="bla-head__left">
+              <a class="bla-logo" href={`${base}/`}><img src={`${base}${logoSrc}`} alt="Balance" /></a>
               <div class="bla-pick" data-pick>
-                <button type="button" aria-haspopup="true">Выбор клуба</button>
+                <button type="button" aria-haspopup="true">Выбор клуба{club ? `: ${club.short}` : ''}</button>
                 <div class="bla-pick__list">
                   {clubList.map((c) => (
                     <a href={`${base}${c.home}`} class={c.id === clubId ? 'is-active' : undefined}>{c.name}<small>{c.city}</small></a>
                   ))}
                 </div>
               </div>
-              {club && <a href={club.headerPhone.href}>{club.short}: {club.headerPhone.text}</a>}
-              {club && <a href={club.callback}>Заказать звонок</a>}
-            </nav>
+            </div>
             <div class="bla-head__act">
+              {club && (
+                <div class="bla-call">
+                  <a class="bla-call__ico" href={club.headerPhone.href} aria-label={`Позвонить: ${club.headerPhone.text}`}>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.6 3.5l2.2 4-1.8 1.8a13 13 0 0 0 5.7 5.7l1.8-1.8 4 2.2v3.1a1.5 1.5 0 0 1-1.7 1.5C9.9 19.2 4.8 14.1 3.7 5.2A1.5 1.5 0 0 1 5.2 3.5z" /></svg>
+                  </a>
+                  <div class="bla-call__txt">
+                    <a class="bla-call__tel" href={club.headerPhone.href}>{club.headerPhone.text}</a>
+                    <a class="bla-call__back" href={club.callback}>Обратный звонок</a>
+                  </div>
+                </div>
+              )}
               {headAct && <Fragment set:html={rebase(fixLinks(headAct, clubId ?? 'imperial'), base)} />}
               {club?.lk && <a class="bla-lk" href={`${base}${club.lk.href}`} title="Личный кабинет">{club.lk.text}</a>}
               <a class="bla-btn bla-btn--green" href="#popup:infoblock">Программа лояльности</a>
