@@ -70,7 +70,7 @@ const linkAttrs = (href: string) => (ext(href) ? { target: '_blank', rel: 'noope
             <a class="bla-logo" href={`${base}/`}><img src={`${base}${logoSrc}`} alt="Balance" /></a>
             <nav class="bla-nav">
               <div class="bla-pick" data-pick>
-                <button type="button" aria-haspopup="true">{club ? club.short : 'Выбор клуба'}</button>
+                <button type="button" aria-haspopup="true">Выбор клуба</button>
                 <div class="bla-pick__list">
                   {clubList.map((c) => (
                     <a href={`${base}${c.home}`} class={c.id === clubId ? 'is-active' : undefined}>{c.name}<small>{c.city}</small></a>
