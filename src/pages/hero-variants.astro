@@ -1,0 +1,234 @@
+---
+/** Служебная страница: варианты главного экрана клуба (владелец 02.12.2026).
+    Пять полос на боевых стилях (site.css), тексты и фото – с /imperial. После выбора варианта страницу удалить. */
+import '../styles/site.css';
+import { clubs, icons } from '../data/clubs';
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const S = `${base}/_t/static/`;
+const img = {
+  main: S + 'tild3235-3166-4461-a636-303130303434/640480_Balance___39_.jpg',
+  pool: S + 'tild3061-3339-4236-b264-396234643866/image.png',
+  gym: S + 'tild3132-6635-4532-b137-616631626131/image.png',
+  group: S + 'tild6536-6364-4532-b134-326432366464/_2025-11-11_13525106.png',
+  kids: S + 'tild6538-3832-4135-b161-336563656363/image.png',
+};
+const c = clubs.imperial;
+const addr = 'Краснодар · ул. Бородинская 137, корп 2';
+const note = '*В рамках акции вы получаете: 9 месяцев фитнеса + 3 месяца заморозки';
+const cases = [
+  { n: 1, t: 'Текущий экран', d: 'Как сейчас на /imperial: текст слева, фото справа, лаймовая плашка с ценой внахлёст. Оставлен для сравнения.' },
+  { n: 2, t: 'Фото на весь экран', d: 'Клуб показывают, а не описывают: кадр во всю ширину, текст и цена внизу слева. Сильнее эмоция, меньше фактов на первом экране.' },
+  { n: 3, t: 'Сплит до края', d: 'Половина экрана – чёрное поле с крупным заголовком, половина – фото без скруглений до края окна. Строгая брендовая подача.' },
+  { n: 4, t: 'Оффер на фото', d: 'Цена, кнопка и часы собраны в одну карточку поверх кадра. Акция читается как предложение, а не как подпись.' },
+  { n: 5, t: 'Заголовок и четыре зоны', d: 'Крупная типографика по центру, под ней лента зон клуба. Сразу видно, за что платят: бассейн, залы, группы, дети.' },
+];
+const facts = [
+  ['25 м', 'бассейн, 4 дорожки'],
+  ['50+', 'групповых программ'],
+  ['6:00', 'открытие в будни'],
+  ['1 500 м²', 'тренажёрные залы'],
+];
+const zones = [
+  { t: 'Акватермальный комплекс', i: img.pool },
+  { t: 'Тренажерный зал', i: img.gym },
+  { t: 'Групповые тренировки', i: img.group },
+  { t: 'Balance дети', i: img.kids },
+];
+---
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Главный экран клуба: варианты</title>
+    <link rel="icon" href={`${base}${icons.favicon}`} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&display=swap" rel="stylesheet" />
+    <style>
+      .hv{padding:40px 0 100px}
+      .hv h1{font-size:30px;line-height:1.2}
+      .hv__lead{color:var(--t62);font-size:17px;line-height:1.5;margin-top:10px;max-width:74ch}
+      .hv__case{margin-top:56px}
+      .hv__cap{display:flex;flex-wrap:wrap;align-items:baseline;gap:12px}
+      .hv__n{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--green)}
+      .hv__t{font-size:19px}
+      .hv__d{color:var(--t62);font-size:15px;line-height:1.5;margin-top:6px;max-width:76ch}
+      .hv__frame{margin-top:16px;border:1px solid var(--line);border-radius:18px;overflow:hidden;background:#000}
+      .hv__pad{padding:28px 0 36px}
+
+      /* 2 – фото на весь экран */
+      .hv2{position:relative;min-height:560px;display:flex;align-items:flex-end;background:#151515 center/cover no-repeat}
+      .hv2::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.88) 0%,rgba(0,0,0,.65) 42%,rgba(0,0,0,.15) 100%)}
+      .hv2__in{position:relative;z-index:1;width:100%;padding:56px 0}
+      .hv2__max{max-width:640px}
+      .hv2__price{display:inline-flex;align-items:baseline;gap:10px;background:var(--green);color:#000;border-radius:100px;padding:10px 22px;margin-top:26px}
+      .hv2__price b{font-weight:400;font-size:26px;line-height:1}
+      .hv2__price span{font-size:15px}
+
+      /* 3 – сплит до края */
+      .hv3{display:grid;grid-template-columns:1fr 1fr;min-height:600px}
+      .hv3__text{display:flex;flex-direction:column;justify-content:center;padding:64px 56px 64px max(32px,calc((100% - var(--wrap)) / 2 + 32px))}
+      .hv3__img{background:#151515 center/cover no-repeat}
+      .hv3 .bla-h1{font-size:54px}
+      .hv3__line{display:flex;flex-wrap:wrap;gap:10px 26px;margin-top:26px;padding-top:22px;border-top:1px solid var(--line);color:var(--t62);font-size:15px}
+      .hv3__line b{display:block;color:var(--green);font-weight:400;font-size:24px;line-height:1.1}
+
+      /* 4 – оффер на фото */
+      .hv4{padding:36px 0}
+      .hv4__box{position:relative;border-radius:32px;overflow:hidden;min-height:540px;background:#151515 center/cover no-repeat;display:flex;align-items:center}
+      .hv4__box::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.55),rgba(0,0,0,.25) 45%,rgba(0,0,0,.6))}
+      .hv4__in{position:relative;z-index:1;display:grid;grid-template-columns:1fr auto;gap:40px;align-items:end;width:100%;padding:44px}
+      .hv4__offer{background:rgba(10,10,10,.78);backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:24px;padding:26px;width:330px}
+      .hv4__sum{font-size:40px;line-height:1.05;color:var(--green)}
+      .hv4__offer p{color:var(--t78);font-size:15px;line-height:1.45;margin-top:8px}
+      .hv4__offer .bla-btn{width:100%;margin-top:18px}
+      .hv4__hours{color:var(--t62);font-size:14px;line-height:1.45;margin-top:14px;border-top:1px solid var(--line);padding-top:14px}
+
+      /* 5 – заголовок и зоны */
+      .hv5{padding:52px 0 44px;text-align:center}
+      .hv5 .bla-h1{font-size:58px}
+      .hv5__eyebrow{color:var(--t62);font-size:14px;text-transform:uppercase;letter-spacing:.02em}
+      .hv5__btns{display:flex;justify-content:center;flex-wrap:wrap;gap:14px;margin-top:28px}
+      .hv5__facts{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:40px;text-align:left}
+      .hv5__fact{border-top:1px solid var(--line);padding-top:12px}
+      .hv5__fact b{display:block;font-weight:400;font-size:26px;color:var(--green)}
+      .hv5__fact span{color:var(--t62);font-size:14px}
+      .hv5__zones{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:22px}
+      .hv5__zone{position:relative;aspect-ratio:1/1.1;border-radius:20px;overflow:hidden;background:#151515 center/cover no-repeat;display:flex;align-items:flex-end}
+      .hv5__zone::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 45%,rgba(0,0,0,.8))}
+      .hv5__zone span{position:relative;z-index:1;padding:16px;font-size:16px;text-align:left}
+
+      @media (max-width:900px){
+        .hv3,.hv5__facts,.hv5__zones{grid-template-columns:1fr 1fr}
+        .hv3__text{padding:40px 32px}
+        .hv3 .bla-h1,.hv5 .bla-h1{font-size:34px}
+        .hv4__in{grid-template-columns:1fr}
+        .hv4__offer{width:100%}
+      }
+    </style>
+  </head>
+  <body>
+    <div class="bla wh">
+      <div class="bla-wrap hv">
+        <h1>Главный экран клуба: варианты</h1>
+        <p class="hv__lead">Одни и те же тексты, фото и кнопки Империала в пяти композициях. Стили боевые, поэтому полосы ниже выглядят так же, как будут на сайте. Выберите вариант – соберу его на /imperial и перенесу на остальные клубы.</p>
+
+        {cases.map((x) => (
+          <div class="hv__case">
+            <div class="hv__cap"><span class="hv__n">Вариант {x.n}</span><span class="hv__t">{x.t}</span></div>
+            <p class="hv__d">{x.d}</p>
+            <div class="hv__frame">
+
+              {x.n === 1 && (
+                <div class="hv__pad">
+                  <div class="bla-wrap">
+                    <div class="bla-hero">
+                      <div class="bla-hero__text">
+                        <p class="bla-eyebrow">{addr}</p>
+                        <h1 class="bla-h1">Фитнес с бассейном<br />год за 39&nbsp;000&nbsp;₽</h1>
+                        <p class="bla-meta"><span>Пн–пт 6:00–23:00</span><span>Сб–вс 7:00–23:00</span><span>ул. Бородинская 137, корп 2</span></p>
+                        <div class="bla-hero__btns">
+                          <a class="bla-btn bla-btn--red" href="#">Хочу в Balance</a>
+                          <a class="bla-btn bla-btn--ghost" href="#">Клубные карты</a>
+                        </div>
+                        <p class="bla-note">{note}</p>
+                      </div>
+                      <div class="bla-hero__media">
+                        <div class="bla-cover bla-hero__img" style={`background-image:url('${img.main}')`}></div>
+                        <div class="bla-badge"><b>39 000 ₽</b><span>год фитнеса с бассейном:<br />9 месяцев + 3 месяца заморозки</span></div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              )}
+
+              {x.n === 2 && (
+                <div class="hv2" style={`background-image:url('${img.pool}')`}>
+                  <div class="hv2__in">
+                    <div class="bla-wrap">
+                      <div class="hv2__max">
+                        <p class="bla-eyebrow">{addr}</p>
+                        <h1 class="bla-h1">Фитнес с бассейном<br />год за 39&nbsp;000&nbsp;₽</h1>
+                        <p class="bla-meta"><span>Пн–пт 6:00–23:00</span><span>Сб–вс 7:00–23:00</span></p>
+                        <div class="hv2__price"><b>39 000 ₽</b><span>9 месяцев фитнеса + 3 месяца заморозки</span></div>
+                        <div class="bla-hero__btns">
+                          <a class="bla-btn bla-btn--red" href="#">Хочу в Balance</a>
+                          <a class="bla-btn bla-btn--ghost" href="#">Клубные карты</a>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              )}
+
+              {x.n === 3 && (
+                <div class="hv3">
+                  <div class="hv3__text">
+                    <p class="bla-eyebrow">{addr}</p>
+                    <h1 class="bla-h1">Фитнес с бассейном<br />год за 39&nbsp;000&nbsp;₽</h1>
+                    <p class="bla-note">{note}</p>
+                    <div class="bla-hero__btns">
+                      <a class="bla-btn bla-btn--green" href="#">Хочу в Balance</a>
+                      <a class="bla-btn bla-btn--ghost" href="#">Клубные карты</a>
+                    </div>
+                    <div class="hv3__line">
+                      {facts.slice(0, 3).map((f) => (<span><b>{f[0]}</b>{f[1]}</span>))}
+                    </div>
+                  </div>
+                  <div class="hv3__img" style={`background-image:url('${img.main}')`}></div>
+                </div>
+              )}
+
+              {x.n === 4 && (
+                <div class="hv4">
+                  <div class="bla-wrap">
+                    <div class="hv4__box" style={`background-image:url('${img.gym}')`}>
+                      <div class="hv4__in">
+                        <div>
+                          <p class="bla-eyebrow">{addr}</p>
+                          <h1 class="bla-h1">Фитнес с бассейном<br />год за 39&nbsp;000&nbsp;₽</h1>
+                          <p class="bla-meta"><span>2 бассейна</span><span>50+ групповых программ</span><span>Детский клуб</span></p>
+                        </div>
+                        <div class="hv4__offer">
+                          <div class="hv4__sum">39 000 ₽</div>
+                          <p>Год фитнеса с бассейном: 9 месяцев занятий + 3 месяца заморозки.</p>
+                          <a class="bla-btn bla-btn--red" href="#">Хочу в Balance</a>
+                          <a class="bla-btn bla-btn--ghost" href="#" style="width:100%;margin-top:10px">Клубные карты</a>
+                          <p class="hv4__hours">Пн–пт 6:00–23:00 · Сб–вс 7:00–23:00<br />{c.phone.text}</p>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              )}
+
+              {x.n === 5 && (
+                <div class="bla-wrap hv5">
+                  <p class="hv5__eyebrow">{addr}</p>
+                  <h1 class="bla-h1">Фитнес с бассейном<br />год за 39&nbsp;000&nbsp;₽</h1>
+                  <div class="hv5__btns">
+                    <a class="bla-btn bla-btn--red" href="#">Хочу в Balance</a>
+                    <a class="bla-btn bla-btn--ghost" href="#">Клубные карты</a>
+                  </div>
+                  <p class="bla-note" style="text-align:center">{note}</p>
+                  <div class="hv5__zones">
+                    {zones.map((z) => (
+                      <div class="hv5__zone" style={`background-image:url('${z.i}')`}><span>{z.t}</span></div>
+                    ))}
+                  </div>
+                  <div class="hv5__facts">
+                    {facts.map((f) => (<div class="hv5__fact"><b>{f[0]}</b><span>{f[1]}</span></div>))}
+                  </div>
+                </div>
+              )}
+
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </body>
+</html>
