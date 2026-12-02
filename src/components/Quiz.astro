@@ -180,6 +180,10 @@ const steps = [
     line-height: 20px;
     color: var(--red, #ff3f49);
   }
+  /* .bla-btn задаёт display, поэтому атрибут hidden сам по себе кнопку не прячет */
+  .quiz [hidden] {
+    display: none !important;
+  }
   .quiz__nav {
     display: flex;
     gap: 12px;
