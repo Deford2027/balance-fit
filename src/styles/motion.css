@@ -44,7 +44,7 @@
   --hv1:var(--blue);--hv2:var(--deep);--hvt:#fff}
 .bla-cards__item:nth-child(4n+2){--hv1:#7ea53a;--hv2:var(--olive);--hvt:#fff}
 .bla-cards__item:nth-child(4n+3){--hv1:var(--red);--hv2:#c21a22;--hvt:#fff}
-.bla-cards__item:nth-child(4n+4){--hv1:var(--pink);--hv2:#d98683;--hvt:#101010}
+.bla-cards__item:nth-child(4n+4){--hv1:#EB9F9C;--hv2:#d98683;--hvt:#101010}
 .bla-cards__item>*{position:relative;z-index:1}
 @media (prefers-reduced-motion:no-preference){
   .bla-cards__item::before{content:'';position:absolute;inset:0;z-index:0;border-radius:inherit;
@@ -56,6 +56,7 @@
   .bla-cards__item:hover::before{transform:scaleY(1)}
   .bla-cards__item h3,.bla-cards__item p,.bla-cards__item .bla-link{transition:color .35s}
   .bla-cards__item .bla-cards__foot{transition:border-color .35s}
-  .bla-cards__item:hover h3,.bla-cards__item:hover p,.bla-cards__item:hover .bla-link{color:var(--hvt)}
+  .bla-cards__item:hover h3,.bla-cards__item:hover p,.bla-cards__item:hover .bla-cards__hours,
+  .bla-cards__item:hover .bla-link,.bla-cards__item:hover .bla-link:hover{color:var(--hvt)}
   .bla-cards__item:hover .bla-cards__foot{border-top-color:color-mix(in srgb,var(--hvt) 35%,transparent)}
 }
