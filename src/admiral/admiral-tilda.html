@@ -39,7 +39,11 @@
 .bla-nav{display:flex;gap:32px;font-size:15px;line-height:22px;color:var(--t78)}
 .bla-nav a:hover{color:#fff}
 .bla-head__act{display:flex;align-items:center;gap:20px}
-.bla-head__left{display:flex;align-items:center;gap:28px;min-width:0}
+.bla-head__left{display:flex;align-items:center;gap:24px;min-width:0}
+/* Выбор клуба отделён от логотипа тонкой чертой – чтобы не читался как часть логотипа */
+.bla-head__left .bla-pick{position:relative;padding-left:25px}
+.bla-head__left .bla-pick::before{content:"";position:absolute;left:0;top:50%;transform:translateY(-50%);width:1px;height:24px;background:var(--line)}
+.bla-head__left .bla-pick__list{left:1px}
 .bla-call{display:flex;align-items:center;gap:12px;margin-right:8px}
 .bla-call__ico{width:44px;height:44px;flex:none;border-radius:50%;border:1px solid rgba(255,255,255,.3);display:inline-flex;align-items:center;justify-content:center;color:#fff;transition:border-color .2s,color .2s}
 .bla-call__ico svg{width:20px;height:20px}
