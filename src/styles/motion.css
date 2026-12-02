@@ -18,35 +18,23 @@
   .bla-logo:hover img{transform:scale(1.04)}
 }
 
-/* Карточки преимуществ: закрашивание снизу вверх при наведении – синий бренда. */
-.bla-adv__item{position:relative;overflow:hidden;isolation:isolate}
+/* Карточки преимуществ: закрашивание снизу вверх при наведении, цвета бренда по очереди. */
+.bla-adv__item{position:relative;overflow:hidden;isolation:isolate;
+  --hv1:var(--blue);--hv2:var(--deep);--hvt:#fff;--hvi:rgba(255,255,255,.22)}
+.bla-adv__item:nth-child(4n+2){--hv1:#d8f21a;--hv2:var(--green);--hvt:#101010;--hvi:rgba(16,16,16,.25)}
+.bla-adv__item:nth-child(4n+3){--hv1:var(--red);--hv2:#c21a22;--hvt:#fff;--hvi:rgba(255,255,255,.22)}
+.bla-adv__item:nth-child(4n+4){--hv1:#7ea53a;--hv2:var(--olive);--hvt:#fff;--hvi:rgba(255,255,255,.22)}
 .bla-adv__item>*{position:relative;z-index:1}
 @media (prefers-reduced-motion:no-preference){
   .bla-adv__item::before{content:'';position:absolute;inset:0;z-index:0;border-radius:inherit;
-    background:linear-gradient(180deg,var(--blue),var(--deep));
+    background:linear-gradient(180deg,var(--hv1),var(--hv2));
     transform:scaleY(0);transform-origin:bottom;transition:transform .45s cubic-bezier(.2,.7,.2,1)}
 }
 @media (hover:hover) and (prefers-reduced-motion:no-preference){
-  .bla-adv__item:hover{border-color:rgba(40,52,138,.9)}
+  .bla-adv__item:hover{border-color:var(--hv1)}
   .bla-adv__item:hover::before{transform:scaleY(1)}
-  .bla-adv__item .bla-adv__ico{transition:background .35s,border-color .35s}
-  .bla-adv__item:hover .bla-adv__ico{background:var(--deep);border-color:rgba(255,255,255,.22)}
+  .bla-adv__item .bla-adv__ico{transition:background .35s,border-color .35s,color .35s}
+  .bla-adv__item:hover .bla-adv__ico{background:var(--hv2);border-color:var(--hvi);color:var(--hvt)}
   .bla-adv__item .bla-adv__body p{transition:color .35s}
-  .bla-adv__item:hover .bla-adv__body p{color:#fff}
-}
-
-/* Клубные карты: закрашивание снизу вверх при наведении – синий бренда, как у преимуществ. */
-.bla-cards__item{position:relative;overflow:hidden;isolation:isolate}
-.bla-cards__item>*{position:relative;z-index:1}
-@media (prefers-reduced-motion:no-preference){
-  .bla-cards__item::before{content:'';position:absolute;inset:0;z-index:0;border-radius:inherit;
-    background:linear-gradient(180deg,var(--blue),var(--deep));
-    transform:scaleY(0);transform-origin:bottom;transition:transform .45s cubic-bezier(.2,.7,.2,1)}
-}
-@media (hover:hover) and (prefers-reduced-motion:no-preference){
-  .bla-cards__item:hover{border-color:rgba(40,52,138,.9)}
-  .bla-cards__item:hover::before{transform:scaleY(1)}
-  .bla-cards__item p,.bla-cards__item .bla-cards__foot{transition:color .35s,border-color .35s}
-  .bla-cards__item:hover p{color:#fff}
-  .bla-cards__item:hover .bla-cards__foot{border-top-color:rgba(255,255,255,.3)}
+  .bla-adv__item:hover .bla-adv__body p{color:var(--hvt)}
 }
