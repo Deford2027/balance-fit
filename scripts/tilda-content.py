@@ -27,7 +27,8 @@ TEXT_TYPES = {'248', '106', '121', '794', '795'}
 VOID = {'br', 'img', 'input', 'meta', 'link', 'source', 'hr', 'col', 'use', 'path'}
 # служебные блоки Тильды – шапка, меню, попапы, подвал, кнопка «наверх»: их заменяет каркас сайта
 SERVICE = re.compile(r'uc-(top-menu|burger|popup|footer|contact-block|menu-select|to-the-top)')
-SKIP_TYPES = {'450', '702', '886', '890'}
+# 390 – блок-попап Тильды (t-popup): его содержимое выводится только в модалке, не на странице
+SKIP_TYPES = {'390', '450', '702', '886', '890'}
 
 
 class Node:
