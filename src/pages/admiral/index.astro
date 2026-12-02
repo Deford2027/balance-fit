@@ -6,6 +6,8 @@
 import block from '../../admiral/admiral-tilda.html?raw';
 import ClubMap from '../../components/ClubMap.astro';
 import Quiz from '../../components/Quiz.astro';
+import BrandFooter from '../../components/BrandFooter.astro';
+import PromoPopup from '../../components/PromoPopup.astro';
 import '../../styles/motion.css';
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
@@ -30,6 +32,9 @@ const [before, after] = html.split(/<div class="bla-map"><iframe[^\n]*?<\/iframe
 /* Форма гостевого визита – тот же квиз, что на остальных страницах (components/Quiz.astro).
    Блок с формой идёт до карты, поэтому делим первую половину. */
 const [beforeTop, beforeRest] = before.split(/<form class="bla-form"[\s\S]*?<\/form>/);
+/* Подвал – общий по брендбуку (BrandFooter flat), как на остальных страницах сайта;
+   в блоке для Тильды остаётся свой подвал из макета. */
+const [afterTop, afterRest] = after.split(/<footer class="bla-wrap">[\s\S]*?<\/footer>/);
 ---
 <!doctype html>
 <html lang="ru">
@@ -45,16 +50,24 @@ const [beforeTop, beforeRest] = before.split(/<form class="bla-form"[\s\S]*?<\/f
       .bla-map.bla-ymap .bla-ymap__map{position:absolute;inset:0}
       .bla-ymap [class*="ground-pane"]{filter:grayscale(1)}
       .bla-ymap__tone{position:absolute;inset:0;background:#fff;mix-blend-mode:difference;pointer-events:none}
-      .bla-map.bla-ymap iframe{filter:none}</style>
+      .bla-map.bla-ymap iframe{filter:none}
+      /* База для попапа акции – те же правила, что в src/styles/site.css */
+      .bla-modal{border:1px solid rgba(255,255,255,.14);border-radius:28px;background:#0d0d0d;color:#fff;padding:0;width:min(640px,calc(100% - 32px));max-height:calc(100vh - 48px);font-family:'Jost',Arial,sans-serif}
+      .bla-modal::backdrop{background:rgba(0,0,0,.72);backdrop-filter:blur(4px)}
+      .bla-modal__close{position:absolute;top:16px;right:16px;width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,255,255,.14);background:transparent;color:#fff;font-size:22px;line-height:1;cursor:pointer}</style>
   </head>
   <body>
     <Fragment set:html={beforeTop} />
     <Quiz policy="/admiral/security" consent="/privacy" />
     <Fragment set:html={beforeRest} />
     <ClubMap club="admiral" />
-    <Fragment set:html={after} />
+    <Fragment set:html={afterTop} />
+    <BrandFooter club="admiral" flat />
+    <PromoPopup club="admiral" />
+    <Fragment set:html={afterRest} />
     <script>
       import '../../scripts/motion';
+      import '../../scripts/promo';
     </script>
   </body>
 </html>
