@@ -21,9 +21,9 @@
 /* Карточки преимуществ: закрашивание снизу вверх при наведении, цвета бренда по очереди. */
 .bla-adv__item{position:relative;overflow:hidden;isolation:isolate;
   --hv1:var(--blue);--hv2:var(--deep);--hvt:#fff;--hvi:rgba(255,255,255,.22)}
-.bla-adv__item:nth-child(4n+2){--hv1:#d8f21a;--hv2:var(--green);--hvt:#101010;--hvi:rgba(16,16,16,.25)}
+.bla-adv__item:nth-child(4n+2){--hv1:#7ea53a;--hv2:var(--olive);--hvt:#fff;--hvi:rgba(255,255,255,.22)}
 .bla-adv__item:nth-child(4n+3){--hv1:var(--red);--hv2:#c21a22;--hvt:#fff;--hvi:rgba(255,255,255,.22)}
-.bla-adv__item:nth-child(4n+4){--hv1:#7ea53a;--hv2:var(--olive);--hvt:#fff;--hvi:rgba(255,255,255,.22)}
+.bla-adv__item:nth-child(4n+4){--hv1:#3a49b8;--hv2:var(--blue);--hvt:#fff;--hvi:rgba(255,255,255,.22)}
 .bla-adv__item>*{position:relative;z-index:1}
 @media (prefers-reduced-motion:no-preference){
   .bla-adv__item::before{content:'';position:absolute;inset:0;z-index:0;border-radius:inherit;
