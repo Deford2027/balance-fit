@@ -158,9 +158,11 @@
 .bla-cards__head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap}
 .bla-cards{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:24px}
 .bla-cards__item{padding:28px;display:flex;flex-direction:column;min-height:400px}
+.bla-cards__pic{height:150px;border-radius:16px;background:#151515 center/cover no-repeat;margin-bottom:20px}
+.bla-cards__foot{margin-top:auto;padding-top:32px;border-top:1px solid var(--line)}
 .bla-cards__item h3{font-size:24px;line-height:30px}
 .bla-cards__item p{font-size:16px;line-height:1.45;color:var(--t86);margin-top:14px}
-.bla-cards__item .bla-cards__hours{color:#fff;margin-top:auto;padding-top:24px}
+.bla-cards__item .bla-cards__hours{color:#fff;margin-top:0}
 .bla-cards__item .bla-link{margin-top:14px;align-self:flex-start}
 
 /* Гостевой визит */
@@ -248,6 +250,7 @@
   .bla-adv::-webkit-scrollbar,.bla-cards::-webkit-scrollbar{display:none}
   .bla-adv__item,.bla-cards__item{flex:0 0 78%;scroll-snap-align:start;min-height:0}
   .bla-cards__item{min-height:380px}
+  .bla-cards__pic{height:130px}
   .bla-tabs{flex-wrap:nowrap;overflow-x:auto;margin-left:-16px;margin-right:-16px;padding:0 16px;scrollbar-width:none}
   .bla-tabs::-webkit-scrollbar{display:none}
   .bla-tab{flex:0 0 auto}
@@ -536,28 +539,40 @@
     </div>
     <div class="bla-cards">
       <div class="bla-card bla-cards__item">
+        <div class="bla-cards__pic" style="background-image:url(https://static.tildacdn.com/tild3365-6164-4532-b961-333963643066/photo.jpg)" role="img" aria-label="Balance"></div>
         <h3>Balance</h3>
         <p>Безлимитная карта на 12 месяцев.<br>Свобода выбора: любое направление и в любой день.</p>
-        <p class="bla-cards__hours">Посещение с 7:00 до 23:00 в будни и с 8:00 до 23:00 в выходные.</p>
-        <a class="bla-link" href="#popup:card-1-adm">Подробнее</a>
+        <div class="bla-cards__foot">
+          <p class="bla-cards__hours">Посещение с 7:00 до 23:00 в будни и с 8:00 до 23:00 в выходные.</p>
+          <a class="bla-link" href="#popup:card-1-adm">Подробнее</a>
+        </div>
       </div>
       <div class="bla-card bla-cards__item">
+        <div class="bla-cards__pic" style="background-image:url(https://static.tildacdn.com/tild3533-3064-4135-b933-633535303138/photo.jpg)" role="img" aria-label="Дневная карта"></div>
         <h3>Дневная карта</h3>
         <p>Дневная карта на 12 месяцев<br>Вам доступны все зоны, залы и занятия попадающие в слот времени до 16:00. По очень привлекательной стоимости</p>
-        <p class="bla-cards__hours">Посещение с 7:00 до 16:00 в будни и с 8:00 до 23:00 в выходные.</p>
-        <a class="bla-link" href="#popup:card-2-adm">Подробнее</a>
+        <div class="bla-cards__foot">
+          <p class="bla-cards__hours">Посещение с 7:00 до 16:00 в будни и с 8:00 до 23:00 в выходные.</p>
+          <a class="bla-link" href="#popup:card-2-adm">Подробнее</a>
+        </div>
       </div>
       <div class="bla-card bla-cards__item">
+        <div class="bla-cards__pic" style="background-image:url(https://static.tildacdn.com/tild3836-3331-4564-b262-346235653933/photo.jpg)" role="img" aria-label="Корпоративный Balance"></div>
         <h3>Корпоративный Balance</h3>
         <p>Безлимитные карты на 12 месяцев для вас и ваших коллег по выгодной цене.</p>
-        <p class="bla-cards__hours">Посещение с 7:00 до 23:00 в будни и с 8:00 до 23:00 в выходные.</p>
-        <a class="bla-link" href="#popup:card-3-adm">Подробнее</a>
+        <div class="bla-cards__foot">
+          <p class="bla-cards__hours">Посещение с 7:00 до 23:00 в будни и с 8:00 до 23:00 в выходные.</p>
+          <a class="bla-link" href="#popup:card-3-adm">Подробнее</a>
+        </div>
       </div>
       <div class="bla-card bla-cards__item">
+        <div class="bla-cards__pic" style="background-image:url(https://static.tildacdn.com/tild3366-3632-4439-a436-643238383334/photo.jpg)" role="img" aria-label="Balance дети"></div>
         <h3>Balance дети</h3>
         <p>Безлимитная карта на 12 месяцев.<br>Спорт / творчество / образование / развлечения.</p>
-        <p class="bla-cards__hours">Посещение с 9:00 до 21:00 в будни и с 9:00 до 21:00 в выходные.</p>
-        <a class="bla-link" href="#popup:card-4-adm">Подробнее</a>
+        <div class="bla-cards__foot">
+          <p class="bla-cards__hours">Посещение с 9:00 до 21:00 в будни и с 9:00 до 21:00 в выходные.</p>
+          <a class="bla-link" href="#popup:card-4-adm">Подробнее</a>
+        </div>
       </div>
     </div>
   </section>
