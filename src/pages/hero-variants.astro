@@ -101,6 +101,12 @@ const zones = [
       .hv5__zone::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 45%,rgba(0,0,0,.8))}
       .hv5__zone span{position:relative;z-index:1;padding:16px;font-size:16px;text-align:left}
 
+      .hv__sub{margin-top:64px;border-top:1px solid var(--line);padding-top:36px}
+      .hv .bla-split__text{padding:48px 44px}
+      .hv .bla-split--full{min-height:520px}
+      .hv .bla-split--inset .bla-split__img{margin-right:40px}
+      .hv .bla-split__text .bla-h1{font-size:44px}
+
       @media (max-width:900px){
         .hv3,.hv5__facts,.hv5__zones{grid-template-columns:1fr 1fr}
         .hv3__text{padding:40px 32px}
@@ -228,6 +234,77 @@ const zones = [
             </div>
           </div>
         ))}
+
+        <div class="hv__sub">
+          <h1>Правая часть: как поставить фото</h1>
+          <p class="hv__lead">Левая половина везде одна и та же – меняется только кадр. Исходник акции всего 640×480 px, поэтому на всю высоту экрана он растягивается и мылит; две подачи ниже показывают его в своей пропорции.</p>
+
+          <div class="hv__case">
+            <div class="hv__cap"><span class="hv__n">Подача A</span><span class="hv__t">Фото в своей пропорции, скруглено слева</span></div>
+            <p class="hv__d">Кадр 4:3 не растягивается, уходит за правый край окна, слева скругление 40 px. Сейчас стоит на /imperial.</p>
+            <div class="hv__frame">
+              <section class="bla-split">
+                <div class="bla-split__text">
+                  <p class="bla-eyebrow">{addr}</p>
+                  <h1 class="bla-h1">Фитнес с бассейном<br />год за 39&nbsp;000&nbsp;₽</h1>
+                  <p class="bla-note">{note}</p>
+                  <div class="bla-hero__btns">
+                    <a class="bla-btn bla-btn--red" href="#">Хочу в Balance</a>
+                    <a class="bla-btn bla-btn--ghost" href="#">Клубные карты</a>
+                  </div>
+                  <div class="bla-split__facts">
+                    {facts.slice(0, 3).map((f) => (<span><b>{f[0]}</b>{f[1]}</span>))}
+                  </div>
+                </div>
+                <div class="bla-split__img" style={`background-image:url('${img.main}')`}></div>
+              </section>
+            </div>
+          </div>
+
+          <div class="hv__case">
+            <div class="hv__cap"><span class="hv__n">Подача B</span><span class="hv__t">Фото карточкой, с воздухом справа</span></div>
+            <p class="hv__d">Тот же кадр, но скруглён со всех сторон и не касается края окна – ближе к остальным блокам сайта.</p>
+            <div class="hv__frame">
+              <section class="bla-split bla-split--inset">
+                <div class="bla-split__text">
+                  <p class="bla-eyebrow">{addr}</p>
+                  <h1 class="bla-h1">Фитнес с бассейном<br />год за 39&nbsp;000&nbsp;₽</h1>
+                  <p class="bla-note">{note}</p>
+                  <div class="bla-hero__btns">
+                    <a class="bla-btn bla-btn--red" href="#">Хочу в Balance</a>
+                    <a class="bla-btn bla-btn--ghost" href="#">Клубные карты</a>
+                  </div>
+                  <div class="bla-split__facts">
+                    {facts.slice(0, 3).map((f) => (<span><b>{f[0]}</b>{f[1]}</span>))}
+                  </div>
+                </div>
+                <div class="bla-split__img" style={`background-image:url('${img.main}')`}></div>
+              </section>
+            </div>
+          </div>
+
+          <div class="hv__case">
+            <div class="hv__cap"><span class="hv__n">Подача C</span><span class="hv__t">Другое фото на всю высоту</span></div>
+            <p class="hv__d">Если кадр во всю высоту всё же нужен – брать снимок клуба 1280×853 (бассейн), он не мылит. Акционный кадр тогда уходит ниже, к клубным картам.</p>
+            <div class="hv__frame">
+              <section class="bla-split bla-split--full">
+                <div class="bla-split__text">
+                  <p class="bla-eyebrow">{addr}</p>
+                  <h1 class="bla-h1">Фитнес с бассейном<br />год за 39&nbsp;000&nbsp;₽</h1>
+                  <p class="bla-note">{note}</p>
+                  <div class="bla-hero__btns">
+                    <a class="bla-btn bla-btn--red" href="#">Хочу в Balance</a>
+                    <a class="bla-btn bla-btn--ghost" href="#">Клубные карты</a>
+                  </div>
+                  <div class="bla-split__facts">
+                    {facts.slice(0, 3).map((f) => (<span><b>{f[0]}</b>{f[1]}</span>))}
+                  </div>
+                </div>
+                <div class="bla-split__img" style={`background-image:url('${img.pool}')`}></div>
+              </section>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
   </body>
