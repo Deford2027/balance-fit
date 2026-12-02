@@ -43,7 +43,7 @@ add('Почта клуба', link(care[4]));
 ---
 <Site title={content.title} description={content.description ?? undefined} club={id} path={content.path} crumbs={[{ text: c.name, href: c.home }, { text: 'Контакты', href: '' }]}>
   <section class="bla-wrap bla-sec--sm">
-    <h1 class="bla-h1" style="color:var(--green)">Контакты</h1>
+    <h1 class="bla-h1">Контакты</h1>
     <p class="bla-lead" style="margin-top:12px" set:html={card[1]} />
     <div class="bla-ct">
       {phones.map((p, i) => (

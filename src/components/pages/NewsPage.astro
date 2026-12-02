@@ -13,7 +13,7 @@ const [top, ...rest] = posts.filter((p) => p.clubs.includes(id));
 ---
 <Site title={`Новости и статьи – ${c.name}`} description={`Новости и статьи фитнес-клуба ${c.name}.`} club={id} path={path} crumbs={[{ text: c.name, href: c.home }, { text: 'Новости и статьи', href: '' }]}>
   <section class="bla-wrap bla-sec--sm">
-    <h1 class="bla-h1" style="color:var(--green)">Новости и статьи</h1>
+    <h1 class="bla-h1">Новости и статьи</h1>
     <p class="bla-lead" style="margin-top:14px">Новости {c.name}, статьи о тренировках, бассейне и заботе о себе</p>
     <span class="bla-note-tpl">Шаблон страницы – карточки с пометкой «пример» заменятся лентой новостей</span>
     <a class="bla-card bla-post bla-post--top" href={href(top.href)}>
