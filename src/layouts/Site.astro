@@ -38,8 +38,6 @@ const foot = Astro.slots.has('footer') ? await Astro.slots.render('footer') : ''
 const headAct = Astro.slots.has('head-act') ? await Astro.slots.render('head-act') : '';
 /* Своё раскрытое меню страницы (слот drawer) – вместо общего Drawer */
 const drawer = Astro.slots.has('drawer') ? await Astro.slots.render('drawer') : '';
-/* Форма из попапа акции (PromoPopup) – её тоже надо собрать: ссылки на неё на странице может не быть */
-const promoForm = clubId === 'admiral' ? '#popup:myform-adm' : clubId ? '#popup:myform-abr' : '#popup:myform';
 const ext = (href: string) => /^https?:/.test(href);
 const linkAttrs = (href: string) => (ext(href) ? { target: '_blank', rel: 'noopener' } : {});
 ---
@@ -138,7 +136,7 @@ const linkAttrs = (href: string) => (ext(href) ? { target: '_blank', rel: 'noope
         )}
       </footer>}
 
-      <Popups html={body} path={path} club={clubId} extra={['#popup:infoblock', promoForm, ...(club ? [club.callback] : [])]} />
+      <Popups html={body} path={path} club={clubId} extra={['#popup:infoblock', ...(club ? [club.callback] : [])]} />
       <PromoPopup club={clubId} />
     </div>
 

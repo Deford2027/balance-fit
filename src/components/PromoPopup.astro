@@ -1,15 +1,24 @@
 ---
 /** Попап акции «3 месяца в подпрок» – открывается сам через 5 секунд на всех страницах
-    (таймер – src/scripts/site.ts). Текст, картинка и кнопка – с баннера акции на Тильде.
+    (таймер – src/scripts/site.ts). Текст, фото и форма – с баннера акции и формы «Физкульт-привет!»
+    на Тильде: заявка заполняется прямо в попапе, второго попапа нет.
     Пока идёт проверка, попап показывается при каждой загрузке: once = false.
     Для боевого режима поставить once = true – тогда раз в сутки на посетителя. */
-import type { ClubId } from '../lib/routes';
+import data from '../data/popups.json';
+import { sparkPath } from '../lib/spark';
+import { rebase } from '../lib/rebase';
+import { fixLinks, type ClubId } from '../lib/routes';
+
+type Field = { name: string; type: string; placeholder: string };
+type Form = { title: string; descr: string; fields: Field[]; consent: string; button: string };
 
 const { club } = Astro.props as { club?: ClubId };
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const once = false;
 /* Форма клуба – та же, что у кнопки «Хочу в Balance» на главной */
-const form = club === 'admiral' ? '#popup:myform-adm' : club ? '#popup:myform-abr' : '#popup:myform';
+const hook = club === 'admiral' ? '#popup:myform-adm' : club ? '#popup:myform-abr' : '#popup:myform';
+const form = (data as { forms: Record<string, Form> }).forms[hook];
+const consent = rebase(fixLinks(form.consent, club ?? 'imperial'), base);
 const img = '/_t/static/tila3761-3462-4436-b232-336237656133/640480_Balance_3____.jpg';
 ---
 <dialog class="bla-modal bla-promo" id="pop-promo" data-promo-once={once ? '' : undefined}>
@@ -18,34 +27,40 @@ const img = '/_t/static/tila3761-3462-4436-b232-336237656133/640480_Balance_3___
     <div class="bla-promo__text">
       <h2>3 месяца<br />в подпрок</h2>
       <p class="bla-promo__sub">Фитнес с бассейном</p>
-      <a class="bla-promo__btn" href={form}>Хочу в Balance</a>
+      <form class="bla-form bla-promo__form" method="post" action="#" novalidate>
+        {form.fields.map((f) => <input type={f.type} name={f.name} placeholder={f.placeholder} />)}
+        <label class="bla-consent"><input type="checkbox" name="consent" checked /><span set:html={consent} /></label>
+        <button class="bla-promo__btn" type="submit">Хочу в Balance</button>
+      </form>
       <p class="bla-promo__note">Акция действует с 1.12 по 31.12</p>
     </div>
-    <div class="bla-promo__img" data-bg={base + img}></div>
+    <div class="bla-promo__img" data-bg={base + img}>
+      <svg class="bla-promo__spark" viewBox="0 0 1000 1012" aria-hidden="true" set:html={sparkPath} />
+    </div>
   </div>
 </dialog>
 
 <style>
   dialog.bla-promo {
-    width: min(900px, calc(100% - 32px));
+    width: min(1100px, calc(100% - 32px));
     border: 0;
-    border-radius: 28px;
+    border-radius: 32px;
     background: transparent;
-    overflow: hidden;
+    overflow: auto;
   }
   .bla-promo__in {
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 20px;
+    grid-template-columns: 1.05fr 1fr;
     position: relative;
-    padding: 0;
+    border-radius: 32px;
+    overflow: hidden;
   }
   .bla-promo .bla-modal__close {
-    top: 14px;
-    right: 14px;
-    z-index: 2;
-    border-color: rgba(255, 255, 255, 0.45);
-    background: rgba(0, 0, 0, 0.25);
+    top: 16px;
+    right: 16px;
+    z-index: 3;
+    border-color: rgba(255, 255, 255, 0.5);
+    background: rgba(0, 0, 0, 0.28);
   }
   .bla-promo .bla-modal__close:hover {
     border-color: #fff;
@@ -53,37 +68,35 @@ const img = '/_t/static/tila3761-3462-4436-b232-336237656133/640480_Balance_3___
   }
   .bla-promo__text {
     background: #ff3f49;
-    border-radius: 28px;
-    padding: 40px;
+    padding: 48px 48px 44px;
     display: flex;
     flex-direction: column;
-    min-height: 420px;
   }
   .bla-promo__text h2 {
-    font-size: 54px;
-    line-height: 1.04;
+    font-size: 64px;
+    line-height: 1.02;
     font-weight: 400;
     color: #fff;
     padding-right: 0;
   }
   .bla-promo__sub {
-    margin-top: 18px;
-    font-size: 18px;
+    margin-top: 16px;
+    font-size: 20px;
     font-weight: 500;
     color: #fff;
   }
+  .bla-promo__form {
+    margin-top: 28px;
+  }
   .bla-promo__btn {
-    margin-top: auto;
-    align-self: flex-start;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
+    margin-top: 6px;
+    border: 0;
     border-radius: 100px;
-    padding: 16px 34px;
-    font-size: 17px;
-    line-height: 24px;
+    padding: 17px 34px;
+    font: 17px/24px 'Jost', Arial, sans-serif;
     background: #28348a;
     color: #fff;
+    cursor: pointer;
     transition: transform 0.2s, opacity 0.2s;
   }
   .bla-promo__btn:hover {
@@ -96,26 +109,51 @@ const img = '/_t/static/tila3761-3462-4436-b232-336237656133/640480_Balance_3___
     color: rgba(255, 255, 255, 0.86);
   }
   .bla-promo__img {
-    border-radius: 28px;
+    position: relative;
     background: #151515 center / cover no-repeat;
   }
-  @media (max-width: 760px) {
-    .bla-promo__in {
-      grid-template-columns: 1fr;
-      gap: 12px;
-    }
+  /* Фирменная искра на стыке красного блока и фото */
+  .bla-promo__spark {
+    position: absolute;
+    left: 0;
+    top: 50%;
+    width: 86px;
+    height: 87px;
+    transform: translate(-50%, -50%);
+    fill: #cae84a;
+    z-index: 2;
+    pointer-events: none;
+  }
+  @media (max-width: 860px) {
     .bla-promo__text {
-      padding: 28px 22px;
-      min-height: 0;
+      padding: 32px 24px 28px;
     }
     .bla-promo__text h2 {
-      font-size: 38px;
+      font-size: 44px;
     }
-    .bla-promo__btn {
-      margin-top: 24px;
+    .bla-promo__spark {
+      width: 60px;
+      height: 61px;
+    }
+  }
+  @media (max-width: 720px) {
+    .bla-promo__in {
+      grid-template-columns: 1fr;
+      grid-template-areas: 'img' 'text';
+    }
+    .bla-promo__text {
+      grid-area: text;
     }
     .bla-promo__img {
-      aspect-ratio: 16 / 10;
+      grid-area: img;
+      aspect-ratio: 16 / 9;
+    }
+    /* фото сверху, красный блок снизу – искра на их стыке */
+    .bla-promo__spark {
+      left: 50%;
+      top: 100%;
+      width: 52px;
+      height: 53px;
     }
   }
 </style>

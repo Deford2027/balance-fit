@@ -1,7 +1,7 @@
 ---
-/** Блок «Запишитесь на гостевой визит»: заголовок с подзаголовком, фото слева
-    и форма-квиз справа, как на balance-fit.ru (три вопроса и контакты –
-    components/Quiz.astro). Заявки на копии не уходят – no-leads.js. */
+/** Блок «Запишитесь на гостевой визит»: слева заголовок, подзаголовок и форма-квиз
+    (components/Quiz.astro – три вопроса и контакты, как на balance-fit.ru),
+    справа фото. Без плашки. Заявки на копии не уходят – no-leads.js. */
 import Quiz from './Quiz.astro';
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const {
@@ -9,20 +9,17 @@ const {
   lead = 'И получите специальное предложение на клубную карту. Заполните форму – мы вам перезвоним.',
   policy = '/security',
   consent = '/privacy',
-  tone = '',
   photo = '/_t/static/tild3631-6564-4333-b037-383561633332/20250920_180150.jpg',
   id = 'guest',
 } = Astro.props as { title?: string; lead?: string; policy?: string; consent?: string; tone?: string; photo?: string; id?: string };
 ---
 <section class="bla-wrap bla-sec" id={id}>
-  <div class:list={['bla-guest', tone]}>
-    <div class="bla-guest__head">
+  <div class="bla-guest">
+    <div class="bla-guest__col">
       <h2 set:html={title} />
       {lead && <p class="bla-guest__lead" set:html={lead} />}
-    </div>
-    <div class="bla-guest__body">
-      <div class="bla-guest__pic"><img src={`${base}${photo}`} alt="" loading="lazy" /></div>
       <Quiz policy={policy} consent={consent} />
     </div>
+    <div class="bla-guest__pic"><img src={`${base}${photo}`} alt="" loading="lazy" /></div>
   </div>
 </section>
