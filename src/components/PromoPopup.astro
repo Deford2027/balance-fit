@@ -25,7 +25,7 @@ const img = '/_t/static/tila3761-3462-4436-b232-336237656133/640480_Balance_3___
   <div class="bla-promo__in">
     <button class="bla-modal__close" type="button" aria-label="Закрыть" data-close>×</button>
     <div class="bla-promo__text">
-      <h2>3 месяца<br />в подпрок</h2>
+      <h2>3 месяца<br />в подарок</h2>
       <p class="bla-promo__sub">Фитнес с бассейном</p>
       <form class="bla-form bla-promo__form" method="post" action="#" novalidate>
         {form.fields.map((f) => <input type={f.type} name={f.name} placeholder={f.placeholder} />)}
@@ -110,15 +110,16 @@ const img = '/_t/static/tila3761-3462-4436-b232-336237656133/640480_Balance_3___
   }
   .bla-promo__img {
     position: relative;
-    background: #151515 center / cover no-repeat;
+    /* кадр смещён влево – девушка в середине видимой части фото */
+    background: #151515 32% center / cover no-repeat;
   }
   /* Фирменная искра на стыке красного блока и фото */
   .bla-promo__spark {
     position: absolute;
     left: 0;
     top: 50%;
-    width: 86px;
-    height: 87px;
+    width: 54px;
+    height: 55px;
     transform: translate(-50%, -50%);
     fill: #cae84a;
     z-index: 2;
@@ -132,8 +133,8 @@ const img = '/_t/static/tila3761-3462-4436-b232-336237656133/640480_Balance_3___
       font-size: 44px;
     }
     .bla-promo__spark {
-      width: 60px;
-      height: 61px;
+      width: 42px;
+      height: 43px;
     }
   }
   @media (max-width: 720px) {
@@ -152,8 +153,8 @@ const img = '/_t/static/tila3761-3462-4436-b232-336237656133/640480_Balance_3___
     .bla-promo__spark {
       left: 50%;
       top: 100%;
-      width: 52px;
-      height: 53px;
+      width: 40px;
+      height: 41px;
     }
   }
 </style>
