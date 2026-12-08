@@ -8,6 +8,7 @@ import data from '../data/popups.json';
 import { sparkPath } from '../lib/spark';
 import { rebase } from '../lib/rebase';
 import { fixLinks, type ClubId } from '../lib/routes';
+import { clubList } from '../data/clubs';
 
 type Field = { name: string; type: string; placeholder: string };
 type Form = { title: string; descr: string; fields: Field[]; consent: string; button: string };
@@ -19,6 +20,9 @@ const once = false;
 const hook = club === 'admiral' ? '#popup:myform-adm' : club ? '#popup:myform-abr' : '#popup:myform';
 const form = (data as { forms: Record<string, Form> }).forms[hook];
 const consent = rebase(fixLinks(form.consent, club ?? 'imperial'), base);
+/* На сетевой главной клуб неизвестен – без него непонятно, в какой клуб уходит заявка,
+   поэтому в форме появляется обязательный выбор клуба (владелец 08.12.2026). */
+const needClub = !club;
 const img = '/_t/static/tila3761-3462-4436-b232-336237656133/640480_Balance_3____.jpg';
 ---
 <dialog class="bla-modal bla-promo" id="pop-promo" data-promo-once={once ? '' : undefined}>
@@ -27,7 +31,20 @@ const img = '/_t/static/tila3761-3462-4436-b232-336237656133/640480_Balance_3___
     <div class="bla-promo__text">
       <h2>3 месяца<br />в подарок</h2>
       <p class="bla-promo__sub">Фитнес с бассейном</p>
-      <form class="bla-form bla-promo__form" method="post" action="#" novalidate>
+      <form class="bla-form bla-promo__form" method="post" action="#" novalidate={!needClub}>
+        {needClub && (
+          <fieldset class="bla-promo__clubs">
+            <legend>Выберите клуб</legend>
+            <div class="bla-promo__chips">
+              {clubList.map((c) => (
+                <label class="bla-promo__chip">
+                  <input type="radio" name="Club" value={c.name} required />
+                  <span>{c.short}<small>{c.city}</small></span>
+                </label>
+              ))}
+            </div>
+          </fieldset>
+        )}
         {form.fields.map((f) => <input type={f.type} name={f.name} placeholder={f.placeholder} />)}
         <label class="bla-consent"><input type="checkbox" name="consent" checked /><span set:html={consent} /></label>
         <button class="bla-promo__btn" type="submit">Хочу в Balance</button>
@@ -87,6 +104,69 @@ const img = '/_t/static/tila3761-3462-4436-b232-336237656133/640480_Balance_3___
   }
   .bla-promo__form {
     margin-top: 28px;
+  }
+  /* Выбор клуба – только на сетевой главной */
+  .bla-promo__clubs {
+    border: 0;
+    padding: 0;
+    margin: 0 0 4px;
+  }
+  .bla-promo__clubs legend {
+    padding: 0;
+    margin-bottom: 10px;
+    font-size: 15px;
+    color: rgba(255, 255, 255, 0.86);
+  }
+  .bla-promo__chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .bla-promo__chip {
+    position: relative;
+    cursor: pointer;
+  }
+  .bla-promo__chip input {
+    position: absolute;
+    left: 14px;
+    bottom: 4px;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+    margin: 0;
+    pointer-events: none;
+  }
+  .bla-promo__chip span {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    border: 1px solid rgba(255, 255, 255, 0.45);
+    border-radius: 16px;
+    padding: 9px 16px;
+    font-size: 16px;
+    line-height: 20px;
+    color: #fff;
+    transition: background 0.2s, border-color 0.2s, color 0.2s;
+  }
+  .bla-promo__chip small {
+    font-size: 12px;
+    line-height: 14px;
+    color: rgba(255, 255, 255, 0.72);
+  }
+  .bla-promo__chip span:hover {
+    border-color: #fff;
+  }
+  .bla-promo__chip input:focus-visible + span {
+    outline: 2px solid #fff;
+    outline-offset: 2px;
+  }
+  .bla-promo__chip input:checked + span {
+    background: #fff;
+    border-color: #fff;
+    color: #28348a;
+  }
+  .bla-promo__chip input:checked + span small {
+    color: rgba(40, 52, 138, 0.72);
   }
   .bla-promo__btn {
     margin-top: 6px;
