@@ -51,6 +51,8 @@ html{scroll-padding-top:96px}
 
 /* Шапка */
 .bla-head{position:sticky;top:0;z-index:50;background:rgba(0,0,0,.82);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+/* Открытое меню – непрозрачный фон: сквозь полупрозрачную шапку просвечивали фото и текст читался плохо (владелец 09.12.2026) */
+.menu-open .bla-head{background:#000;backdrop-filter:none;-webkit-backdrop-filter:none}
 .bla-head__in{display:flex;align-items:center;justify-content:space-between;gap:24px;min-height:76px}
 .bla-logo img{width:150px;height:auto}
 .bla-head__left{display:flex;align-items:center;gap:24px;min-width:0}
