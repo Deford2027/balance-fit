@@ -4,8 +4,12 @@
 .bf-logo{width:190px;height:auto;mix-blend-mode:screen} /* у PNG логотипа чёрная подложка */
 .bf-slogan{font-size:28px;line-height:1.15;margin-top:auto;padding-top:40px}
 .bf-label{font-size:14px;line-height:1.3;opacity:.72}
-.bf-links{display:flex;flex-direction:column;gap:10px;font-size:17px;line-height:1.35}
-.bf-links--sm{font-size:15px;gap:9px}
+/* Списки подвала – в две колонки сверху вниз: девять пунктов в одну колонку делали подвал
+   высоким, а слева под контактами оставалось пусто (вариант 1, владелец 09.12.2026) */
+.bf-links{display:block;columns:2;column-gap:28px;font-size:17px;line-height:1.35}
+.bf-links a{display:block;margin-bottom:10px;break-inside:avoid}
+.bf-links--sm{font-size:15px}
+.bf-links--sm a{margin-bottom:9px}
 .bf-links a:hover,.bf-mail:hover{text-decoration:underline;text-underline-offset:4px}
 .bf-phone{font-size:30px;line-height:1.15;white-space:nowrap}
 .bf-mail{font-size:18px}
@@ -18,7 +22,7 @@
 .bf-b__box{background:#17131B;border-radius:var(--r);padding:48px}
 .bf-b__top{display:flex;align-items:flex-end;justify-content:space-between;gap:24px}
 .bf-b__top .bf-slogan{padding-top:0;margin:0}
-.bf-b__cols{display:grid;grid-template-columns:1.1fr 1fr 1.3fr;gap:40px;margin-top:56px}
+.bf-b__cols{display:grid;grid-template-columns:1fr 1.15fr 1.5fr;gap:40px;margin-top:56px}
 .bf-b__cols>*{display:flex;flex-direction:column;gap:12px;min-width:0}
 .bf-rule{display:flex;align-items:center;gap:10px;margin:2px 0 10px}
 .bf-rule svg{width:14px;height:14px;fill:#fff;flex:0 0 14px}
@@ -37,4 +41,5 @@
   .bf-flat .bf-b__box{padding:36px 0 0}
   .bf-b__top{flex-direction:column;align-items:flex-start}
   .bf-b__cols{grid-template-columns:1fr;gap:36px;margin-top:36px}
+  .bf-links{columns:1}
 }
