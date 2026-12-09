@@ -60,3 +60,25 @@ export const cards = [
   { title: 'Корпоративный Balance', img: S + 'tild3836-3331-4564-b262-346235653933/photo.jpg', text: 'Безлимитные карты на 12 месяцев для вас и ваших коллег по выгодной цене.', hours: 'Посещение с 6:00 до 23:00 в будни и с 7:00 до 23:00 в выходные.', more: '#popup:card-3' },
   { title: 'Balance дети', img: S + 'tild3366-3632-4439-a436-643238383334/photo.jpg', text: 'Безлимитная карта на 12 месяцев.<br>Спорт / творчество / образование / развлечения.', hours: 'Посещение с 9:00 до 21:00 в будни и с 9:00 до 21:00 в выходные.', more: '#popup:card-4' },
 ];
+
+/* Галерея клуба – фото Империала от владельца (09.12.2026), лежат в public/foto/imperial. */
+export const gallery = [
+  '/foto/imperial/01-bassejn-plavanie.jpg',
+  '/foto/imperial/02-bassejn-dorozhki.jpg',
+  '/foto/imperial/03-zona-otdyha.jpg',
+  '/foto/imperial/04-kardiozona.jpg',
+  '/foto/imperial/05-trenazhernyj-zal.jpg',
+  '/foto/imperial/06-trenirovka-s-trenerom.jpg',
+  '/foto/imperial/07-pilates.jpg',
+  '/foto/imperial/08-funkcionalnaya-zona.jpg',
+  '/foto/imperial/09-kanaty.jpg',
+  '/foto/imperial/10-zona-trx.jpg',
+  '/foto/imperial/11-aerojoga.jpg',
+  '/foto/imperial/12-dzhamping.jpg',
+  '/foto/imperial/13-sajkl.jpg',
+  '/foto/imperial/14-detskij-klub.jpg',
+  '/foto/imperial/15-bassejn-obshij.jpg',
+  '/foto/imperial/16-trener-u-bassejna.jpg',
+  '/foto/imperial/17-hammam.jpg',
+  '/foto/imperial/18-sauna.jpg',
+];

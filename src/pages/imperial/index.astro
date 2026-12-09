@@ -4,10 +4,11 @@ import Site from '../../layouts/Site.astro';
 import Adv from '../../components/Adv.astro';
 import Zones from '../../components/Zones.astro';
 import CardsGrid from '../../components/CardsGrid.astro';
+import Gallery from '../../components/Gallery.astro';
 import Guest from '../../components/Guest.astro';
 import Contacts from '../../components/Contacts.astro';
 import BrandFooter from '../../components/BrandFooter.astro';
-import { adv, zones, cards } from '../../data/imperial';
+import { adv, zones, cards, gallery } from '../../data/imperial';
 ---
 <Site
   title="Фитнес-клуб Balance Империал на ул.Бородинской в Краснодаре"
@@ -54,6 +55,7 @@ import { adv, zones, cards } from '../../data/imperial';
 
   <Adv items={adv} />
   <Zones zones={zones} />
+  <Gallery images={gallery} />
   <CardsGrid cards={cards} order={{ text: 'Оформить карту', href: '#popup:myform' }} />
   <Guest />
   <Contacts club="imperial" />
