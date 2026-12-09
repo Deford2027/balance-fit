@@ -119,10 +119,10 @@ const linkAttrs = (href: string) => (ext(href) ? { target: '_blank', rel: 'noope
               {club.footerNav.map((l) => <a href={ext(l.href) ? l.href : `${base}${l.href}`} {...linkAttrs(l.href)}>{l.text}</a>)}
             </nav>
             <div class="bla-soc">
-              <a href={club.social.vk} target="_blank" rel="noopener"><img src={`${base}${icons.vk}`} alt="VK" /></a>
-              <a href={club.social.max} target="_blank" rel="noopener"><img src={`${base}${icons.max}`} alt="MAX" /></a>
-              <a href={club.social.tg} target="_blank" rel="noopener"><img src={`${base}${icons.tg}`} alt="Telegram" /></a>
-              <a href={club.social.wa} target="_blank" rel="noopener"><img src={`${base}${icons.wa}`} alt="WhatsApp" /></a>
+              <a href={club.social.vk} target="_blank" rel="noopener" title="VK" aria-label="VK"><img src={`${base}${icons.vk}`} alt="" /></a>
+              <a href={club.social.max} target="_blank" rel="noopener" title="MAX" aria-label="MAX"><img src={`${base}${icons.max}`} alt="" /></a>
+              <a href={club.social.tg} target="_blank" rel="noopener" title="Telegram" aria-label="Telegram"><img src={`${base}${icons.tg}`} alt="" /></a>
+              <a href={club.social.wa} target="_blank" rel="noopener" title="WhatsApp" aria-label="WhatsApp"><img src={`${base}${icons.wa}`} alt="" /></a>
             </div>
             <nav class="bla-foot__col">
               {club.footerDocs.map((l) => <a href={ext(l.href) ? l.href : `${base}${l.href}`} {...linkAttrs(l.href)}>{l.text}</a>)}

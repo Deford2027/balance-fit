@@ -28,10 +28,10 @@ const pages = (c: Club) => [...c.menu, ...(c.subscription ? [c.subscription] : [
           <span class="bla-menu-c__muted">{club.contacts.address}<br />{club.contacts.hours.map(([d, t]) => `${d} ${t}`).join(' · ')}</span>
           <a class="bla-btn bla-btn--red" href={club.callback}>Заказать звонок</a>
           <div class="bla-soc">
-            <a href={club.social.vk} target="_blank" rel="noopener"><img src={`${base}${icons.vk}`} alt="VK" /></a>
-            <a href={club.social.max} target="_blank" rel="noopener"><img src={`${base}${icons.max}`} alt="MAX" /></a>
-            <a href={club.social.tg} target="_blank" rel="noopener"><img src={`${base}${icons.tg}`} alt="Telegram" /></a>
-            <a href={club.social.wa} target="_blank" rel="noopener"><img src={`${base}${icons.wa}`} alt="WhatsApp" /></a>
+            <a href={club.social.vk} target="_blank" rel="noopener" title="VK" aria-label="VK"><img src={`${base}${icons.vk}`} alt="" /></a>
+            <a href={club.social.max} target="_blank" rel="noopener" title="MAX" aria-label="MAX"><img src={`${base}${icons.max}`} alt="" /></a>
+            <a href={club.social.tg} target="_blank" rel="noopener" title="Telegram" aria-label="Telegram"><img src={`${base}${icons.tg}`} alt="" /></a>
+            <a href={club.social.wa} target="_blank" rel="noopener" title="WhatsApp" aria-label="WhatsApp"><img src={`${base}${icons.wa}`} alt="" /></a>
           </div>
         </div>
       </div>

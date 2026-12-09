@@ -10,14 +10,16 @@ const {
   policy = '/security',
   consent = '/privacy',
   photo = '/_t/static/tild3730-3535-4137-a366-396631303033/image.png',
+  /* Подпись к фото: читают скринридеры и поиск, поэтому она осмысленная, а не пустая (09.12.2026) */
+  photoAlt = 'Девушка на тренировке с гантелью в фитнес-клубе Balance',
   id = 'guest',
-} = Astro.props as { title?: string; lead?: string; policy?: string; consent?: string; tone?: string; photo?: string; id?: string };
+} = Astro.props as { title?: string; lead?: string; policy?: string; consent?: string; tone?: string; photo?: string; photoAlt?: string; id?: string };
 ---
 <section class="bla-wrap bla-sec" id={id}>
   <h2 class="bla-h2" set:html={title} />
   {lead && <p class="bla-lead bla-guest__lead" set:html={lead} />}
   <div class="bla-guest">
     <Quiz policy={policy} consent={consent} />
-    <div class="bla-guest__pic"><img src={`${base}${photo}`} alt="" loading="lazy" /></div>
+    <div class="bla-guest__pic"><img src={`${base}${photo}`} alt={photoAlt} loading="lazy" /></div>
   </div>
 </section>

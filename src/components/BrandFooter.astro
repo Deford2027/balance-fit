@@ -35,7 +35,7 @@ const rule = `<span class="bf-rule"><svg viewBox="0 0 1000 1012" aria-hidden="tr
         <a class="bf-mail" href={c.contacts.email.href}>{c.contacts.email.text}</a>
         <p class="bf-small">{c.contacts.address}</p>
         <p class="bf-small">{c.contacts.hours.map(([d, t]) => `${d} ${t}`).join(' · ')}</p>
-        <div class="bf-soc">{soc.map((s) => <a href={s.href} target="_blank" rel="noopener"><img src={url(s.img)} alt={s.alt} /></a>)}</div>
+        <div class="bf-soc">{soc.map((s) => <a href={s.href} target="_blank" rel="noopener" title={s.alt} aria-label={s.alt}><img src={url(s.img)} alt="" /></a>)}</div>
       </div>
       <nav>
         <p class="bf-label">Клуб</p>
