@@ -1,0 +1,117 @@
+---
+/** Демо «экранный ритм»: копия главной Империала (/imperial), где каждый блок подогнан
+    под высоту экрана, а прокрутка прилипает к границам блоков – чтобы не оставалось «полтора блока».
+    Контент, порядок и компоненты те же, меняются только вертикальные размеры (стиль ниже, только эта страница).
+    Для сверки «как сейчас» – /imperial. */
+import Site from '../layouts/Site.astro';
+import Adv from '../components/Adv.astro';
+import Zones from '../components/Zones.astro';
+import CardsGrid from '../components/CardsGrid.astro';
+import Guest from '../components/Guest.astro';
+import Contacts from '../components/Contacts.astro';
+import BrandFooter from '../components/BrandFooter.astro';
+import { adv, zones, cards } from '../data/imperial';
+---
+<Site
+  title="Balance Империал – экранный ритм блоков (демо)"
+  description="Демонстрация: каждый блок главной занимает один экран, прокрутка прилипает к границам блоков."
+  club="imperial"
+  path="imperial"
+  theme="wh"
+>
+  <div class="scr">
+    <section class="bla-wrap">
+      <div class="bla-hero">
+        <div class="bla-hero__text">
+          <p class="bla-eyebrow">Краснодар · ул. Бородинская 137, корп 2</p>
+          <h1 class="bla-h1">Фитнес с бассейном<br />год за 39 000 ₽</h1>
+          <p class="bla-meta"><span>Пн–пт 6:00–23:00</span><span>Сб–вс 7:00–23:00</span><span>ул. Бородинская 137, корп 2</span></p>
+          <div class="bla-hero__btns">
+            <a class="bla-btn bla-btn--red" href="#popup:myform-abr">Хочу в Balance</a>
+            <a class="bla-btn bla-btn--ghost" href="#cards">Клубные карты</a>
+          </div>
+          <p class="bla-note">*В рамках акции вы получаете: 9 месяцев фитнеса + 3 месяца заморозки</p>
+        </div>
+        <div class="bla-hero__media">
+          <div class="bla-cover bla-hero__img" style="background-image:url('/_t/static/tild3235-3166-4461-a636-303130303434/640480_Balance___39_.jpg')"></div>
+          <div class="bla-badge"><b>39 000 ₽</b><span>год фитнеса с бассейном:<br />9 месяцев + 3 месяца заморозки</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="bla-wrap bla-sec">
+      <div class="bla-free">
+        <div class="bla-cover bla-free__img" data-bg="/_t/static/tild3730-3535-4137-a366-396631303033/image.png"></div>
+        <div class="bla-card bla-free__text">
+          <h2>Свобода заниматься собой</h2>
+          <p>Премиальный семейный фитнес-клуб Balance</p>
+          <p>Здесь вы найдёте современные фитнес‑зоны и продуманные программы для любого уровня подготовки.</p>
+          <p>Присоединяйтесь — найдите свой баланс и начните путь к лучшей версии себя уже сегодня!</p>
+        </div>
+      </div>
+    </section>
+
+    <Adv items={adv} />
+    <Zones zones={zones} />
+    <CardsGrid cards={cards} order={{ text: 'Оформить карту', href: '#popup:myform' }} />
+    <Guest />
+    <Contacts club="imperial" />
+  </div>
+  <BrandFooter slot="footer" club="imperial" logo="/brand/balance-logo.svg" flat />
+</Site>
+
+<style is:global>
+  /* Экранный ритм – только эта демо-страница.
+     --scr: высота экрана без шапки; каждый блок не ниже экрана, содержимое по центру,
+     фото и карточки масштабируются так, чтобы блок целиком помещался в экран. */
+  .scr{--hdr:77px;--scr:calc(100svh - var(--hdr));--mh:min(calc(var(--scr) - 210px),560px)}
+  .scr>section{min-height:var(--scr);display:flex;flex-direction:column;justify-content:center;padding-top:0;padding-bottom:0}
+  .scr>section>*{width:100%}
+  .scr .bla-hero,.scr .bla-adv{padding-top:0}
+  .scr .bla-h2{margin-bottom:4px}
+
+  /* Фото и карточки по высоте экрана */
+  .scr .bla-hero__img{height:var(--mh);min-height:0}
+  .scr .bla-free__img{height:var(--mh);min-height:0}
+  .scr .bla-zone__img{height:min(calc(var(--scr) - 260px),560px);min-height:0}
+  .scr .bla-adv{min-height:var(--scr);grid-auto-rows:minmax(0,1fr)}
+  .scr .bla-adv__item{min-height:0}
+  .scr .bla-adv__photo{height:clamp(96px,calc((var(--scr) - 492px)/2),200px)}
+  .scr .bla-cards__item{min-height:min(calc(var(--scr) - 230px),460px)}
+  .scr .bla-guest__pic{min-height:0;height:min(calc(var(--scr) - 190px),620px)}
+  .scr .bla-guest__pic img{width:100%;height:100%;object-fit:cover}
+  .scr .bla-map{min-height:min(calc(var(--scr) - 230px),460px)}
+
+  /* Невысокий экран ноутбука: немного компактнее, чтобы блок всё же помещался целиком */
+  @media (min-width:1025px) and (max-height:880px){
+    .scr .bla-h2{font-size:34px}
+    .scr .bla-zone__text{padding:24px 28px 26px}
+    .scr .bla-zone__text h3{font-size:24px}
+    .scr .bla-zone__text,.scr .bla-free__text{font-size:16px;line-height:1.45}
+    .scr .bla-tabs{gap:8px}
+  }
+
+  @media (min-width:1025px) and (max-height:800px){
+    .scr .bla-zone__text{padding:20px 24px 22px;font-size:15px;line-height:1.4}
+    .scr .bla-zone__text h3{font-size:22px}
+  }
+
+  /* Прокрутка прилипает к началу блока – «полтора блока» в экране не остаётся.
+     Включаем только там, где блок реально помещается в экран. */
+  @media (min-width:1025px) and (min-height:720px){
+    html{scroll-snap-type:y proximity;scroll-padding-top:77px}
+    .scr>section{scroll-snap-align:start;scroll-snap-stop:normal}
+  }
+
+  /* Планшет и телефон: блоки выше экрана, ритм не навязываем – обычные отступы */
+  @media (max-width:1024px),(max-height:719px){
+    .scr>section{min-height:0;display:block}
+    .scr>section:not(:first-child){padding-top:96px}
+    .scr .bla-hero__img,.scr .bla-free__img,.scr .bla-zone__img,.scr .bla-guest__pic{height:auto}
+    .scr .bla-free__img{min-height:520px}
+    .scr .bla-zone__img{min-height:560px}
+    .scr .bla-guest__pic{min-height:420px}
+    .scr .bla-adv__item,.scr .bla-cards__item{min-height:400px}
+    .scr .bla-map{min-height:345px}
+  }
+</style>
