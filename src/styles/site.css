@@ -16,6 +16,9 @@ html{scroll-padding-top:96px}
    Предпросмотр другой ширины – ?wrap=1240…1920 (Site.astro). */
 :root{--wrap:1360px}
 .bla-wrap{max-width:var(--wrap);margin:0 auto;padding:0 32px}
+/* Прямой ребёнок каркаса (.bla – flex-колонка): без width:100% авто-поля отменяют растяжение
+   и блок сжимается по содержимому – подвал главной уезжал из сетки (09.12.2026) */
+.bla>.bla-wrap{width:100%}
 .bla-sec{padding-top:96px}
 .bla-sec--sm{padding-top:56px}
 .bla-h2{color:#fff;font-size:40px;line-height:1.2}
@@ -389,8 +392,10 @@ a.bla-tile:hover{border-color:rgba(196,232,5,.6);transform:translateY(-2px)}
 .bla-ptable td:first-child{text-align:left;color:var(--t86);white-space:normal;padding-left:0}
 
 /* Подвал */
-.bla-foot{border-top:1px solid var(--line);margin-top:96px;padding:44px 24px 56px;display:grid;grid-template-columns:1fr auto auto auto;gap:40px;align-items:end}
+.bla-foot{border-top:1px solid var(--line);margin-top:96px;padding:44px 0 56px;display:grid;grid-template-columns:1fr auto auto auto;gap:40px;align-items:end}
 .bla-foot__logo img{width:250px;height:auto}
+/* Сетевая главная: без блока соцсетей – три колонки, иначе справа оставалась пустая (09.12.2026) */
+.bla-foot--net{grid-template-columns:1fr auto auto}
 .bla-foot__col{display:flex;flex-direction:column;gap:8px;font-size:15px;line-height:22.5px;color:var(--t78);max-width:340px}
 .bla-foot__col a:hover{color:#fff}
 .bla-soc{display:flex;gap:14px}
@@ -515,7 +520,7 @@ a.bla-tile:hover{border-color:rgba(196,232,5,.6);transform:translateY(-2px)}
   .bla-doc p,.bla-doc li{font-size:16px}
   .bla-modal__in{padding:28px 20px}
   .bla-modal h2{font-size:24px;line-height:30px}
-  .bla-foot{grid-template-columns:1fr;gap:28px;padding:36px 16px 40px;margin-top:64px}
+  .bla-foot{grid-template-columns:1fr;gap:28px;padding:36px 0 40px;margin-top:64px}
   .bla-foot__logo img{width:180px}
   .bla-embed{padding:16px}
 }
