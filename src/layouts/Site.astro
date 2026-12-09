@@ -131,11 +131,9 @@ const linkAttrs = (href: string) => (ext(href) ? { target: '_blank', rel: 'noope
         ) : (
           <div class="bla-foot">
             <a class="bla-foot__logo" href={`${base}/`}><img src={`${base}${logoSrc}`} alt="Balance" /></a>
+            {/* Телефонов в подвале сетевой главной нет – они под картой клубов (владелец 09.12.2026) */}
             <nav class="bla-foot__col">
               {clubList.map((c) => <a href={`${base}${c.home}`}>{c.name}</a>)}
-            </nav>
-            <nav class="bla-foot__col">
-              {clubList.map((c) => <a href={c.headerPhone.href}>{c.short}: {c.headerPhone.text}</a>)}
             </nav>
             <nav class="bla-foot__col">
               <a href={`${base}/imperial/loyalty`}>Положение о программе лояльности</a>
