@@ -2,8 +2,9 @@
 /** Попап акции «3 месяца в подпрок» – открывается сам через 5 секунд на всех страницах
     (таймер – src/scripts/site.ts). Текст, фото и форма – с баннера акции и формы «Физкульт-привет!»
     на Тильде: заявка заполняется прямо в попапе, второго попапа нет.
-    Пока идёт проверка, попап показывается при каждой загрузке: once = false.
-    Для боевого режима поставить once = true – тогда раз в сутки на посетителя. */
+    Показ – не чаще раза в сутки на посетителя (once = true, владелец 09.12.2026):
+    отметка о показе хранится в localStorage, ключ bla-promo-seen (src/scripts/promo.ts).
+    Чтобы снова увидеть попап при проверке – очистить этот ключ или открыть окно инкогнито. */
 import data from '../data/popups.json';
 import { sparkPath } from '../lib/spark';
 import { rebase } from '../lib/rebase';
@@ -15,7 +16,7 @@ type Form = { title: string; descr: string; fields: Field[]; consent: string; bu
 
 const { club } = Astro.props as { club?: ClubId };
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
-const once = false;
+const once = true;
 /* Форма клуба – та же, что у кнопки «Хочу в Balance» на главной */
 const hook = club === 'admiral' ? '#popup:myform-adm' : club ? '#popup:myform-abr' : '#popup:myform';
 const form = (data as { forms: Record<string, Form> }).forms[hook];
