@@ -4,7 +4,7 @@
 a.bla-ct__tile:hover{border-color:rgba(196,232,5,.6)}
 .bla-ct__tile i{font-style:normal;position:absolute;right:24px;bottom:20px;font-size:22px;color:var(--t62);transition:color .2s,transform .2s}
 a.bla-ct__tile:hover i{color:var(--green);transform:translate(2px,-2px)}
-.bla-ct__k{color:var(--t62);font-size:13px;letter-spacing:.08em;text-transform:uppercase}
+.bla-ct__k{color:var(--t62);font-size:13px;letter-spacing:.02em}
 .bla-ct__v{font-size:28px;line-height:1.2;white-space:nowrap}
 .bla-ct__v--sm{font-size:22px;white-space:normal;word-break:break-word}
 .bla-ct__soc{display:flex;flex-wrap:wrap;gap:8px}

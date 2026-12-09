@@ -44,7 +44,7 @@ html{scroll-behavior:smooth;background:var(--bg)}
 .bal-page .hero__grid{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);
   gap:56px;align-items:stretch}
 .bal-page .hero__text{min-width:0;display:flex;flex-direction:column;justify-content:center}
-.bal-page .eyebrow{font-size:13px;letter-spacing:.04em;text-transform:uppercase;
+.bal-page .eyebrow{font-size:13px;letter-spacing:.02em;
   color:var(--muted);margin-bottom:18px}
 .bal-page h1{font-size:clamp(32px,3.2vw,56px);line-height:1.08;font-weight:400;
   margin:0 0 20px;letter-spacing:-.015em;text-wrap:balance}
@@ -79,7 +79,7 @@ html{scroll-behavior:smooth;background:var(--bg)}
   display:flex;flex-direction:column;gap:14px}
 .bal-page .side__card{background:var(--surface);border:1px solid var(--line);
   border-radius:var(--r-md);padding:20px 18px 20px 20px;display:flex;flex-direction:column;min-height:0}
-.bal-page .side__title{font-size:13px;letter-spacing:.06em;text-transform:uppercase;
+.bal-page .side__title{font-size:13px;letter-spacing:.02em;
   color:var(--muted);margin-bottom:18px}
 .bal-page .side__nav{list-style:none;margin:0;padding:0 8px 0 0;counter-reset:toc;
   overflow-y:auto;min-height:0;overscroll-behavior:contain}
